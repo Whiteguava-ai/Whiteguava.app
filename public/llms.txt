@@ -1,0 +1,78 @@
+# WhiteGuava
+
+> WhiteGuava (WhiteGuava AI Labs LLP) is a cloud, data and AI services company in Bengaluru, India. It delivers Microsoft 365 and Copilot, Azure and AWS cloud infrastructure, Microsoft Fabric, Databricks and Power BI, security, managed support, cloud marketplace advice and ready-to-deploy AI agents for businesses across India. It is joining the Microsoft AI Cloud Partner Program as a CSP indirect reseller (not yet a Microsoft Partner).
+
+## Services
+- [Workplace Productivity](https://www.thewhiteguava.in/services/workplace-productivity): Microsoft 365, Copilot readiness, Teams, SharePoint, GitHub Copilot, adoption.
+- [Cloud Infrastructure](https://www.thewhiteguava.in/services/cloud-infrastructure): Azure and AWS assessment, landing zones, migration, modernisation, FinOps.
+- [Data and AI](https://www.thewhiteguava.in/services/data-ai): Microsoft Fabric, Databricks, Power BI, machine learning, Azure OpenAI and AI Foundry.
+- [Security](https://www.thewhiteguava.in/services/security): Entra ID, Defender, Intune, Purview, DPDP-aligned data protection.
+- [Managed Support](https://www.thewhiteguava.in/services/managed-support): monitoring, service desk, patching, backups, monthly optimisation.
+- [Cloud Marketplace](https://www.thewhiteguava.in/services/cloud-marketplace): Microsoft and AWS plan selection, marketplace software, licence optimisation.
+
+## Platforms
+- [AI Agent Studio](https://www.thewhiteguava.in/ai-agents): customer service, contract analysis, recruitment, invoice and finance, compliance and data insights agents.
+- [Inventory Intelligence](https://www.thewhiteguava.in/inventory-ai): demand forecasting and replenishment on Azure and Microsoft Fabric.
+
+## Industries
+- [Manufacturing](https://www.thewhiteguava.in/industries/manufacturing)
+- [Retail and D2C](https://www.thewhiteguava.in/industries/retail)
+- [Healthcare](https://www.thewhiteguava.in/industries/healthcare)
+- [BFSI](https://www.thewhiteguava.in/industries/bfsi)
+
+## Guides
+- [Microsoft 365 Business plans and prices in India](https://www.thewhiteguava.in/blog/microsoft-365-business-plans-price-india)
+- [Microsoft Copilot licence cost in India](https://www.thewhiteguava.in/blog/microsoft-copilot-license-cost-india)
+- [Microsoft 365 vs Google Workspace for Indian businesses](https://www.thewhiteguava.in/blog/microsoft-365-vs-google-workspace)
+- [Google Workspace to Microsoft 365 migration, step by step](https://www.thewhiteguava.in/blog/google-workspace-to-microsoft-365-migration)
+- [What is Microsoft Fabric? A plain-English guide](https://www.thewhiteguava.in/blog/what-is-microsoft-fabric)
+- [Microsoft Fabric pricing in India, in rupees](https://www.thewhiteguava.in/blog/microsoft-fabric-pricing-india)
+- [Microsoft Fabric vs Power BI: what is the difference?](https://www.thewhiteguava.in/blog/microsoft-fabric-vs-power-bi)
+- [Power BI price in India: Free, Pro and Premium](https://www.thewhiteguava.in/blog/power-bi-pro-price-india)
+- [Inventory forecasting: formulas, methods and a worked example](https://www.thewhiteguava.in/blog/inventory-forecasting-methods)
+- [Azure vs AWS: which cloud should an Indian business choose?](https://www.thewhiteguava.in/blog/azure-vs-aws)
+- [Cloud migration strategy: the 7 Rs and a practical plan](https://www.thewhiteguava.in/blog/cloud-migration-strategy)
+- [DPDP Act compliance checklist for Indian businesses](https://www.thewhiteguava.in/blog/dpdp-act-compliance-checklist)
+- [What Are AI Agents? Types, Examples & How They Work](https://www.thewhiteguava.in/blog/what-are-ai-agents)
+- [AI Agents for Business: Use Cases, Examples & How to Get Started](https://www.thewhiteguava.in/blog/ai-agents-for-business)
+
+## Free tools
+- [All tools](https://www.thewhiteguava.in/tools)
+- [Microsoft 365 license calculator](https://www.thewhiteguava.in/tools/microsoft-365-license-calculator): plan finder and cost in USD, EUR, GBP and INR.
+- [Subnet calculator](https://www.thewhiteguava.in/tools/subnet-calculator): IPv4 CIDR with Azure, AWS and Google Cloud rules.
+- [Email signature generator](https://www.thewhiteguava.in/tools/email-signature-generator)
+- [DMARC checker and generator](https://www.thewhiteguava.in/tools/dmarc-checker)
+- [SPF checker](https://www.thewhiteguava.in/tools/spf-checker)
+- [DKIM checker](https://www.thewhiteguava.in/tools/dkim-checker)
+- [MX lookup](https://www.thewhiteguava.in/tools/mx-lookup)
+- [Email header analyzer](https://www.thewhiteguava.in/tools/email-header-analyzer)
+- [Microsoft tenant ID lookup](https://www.thewhiteguava.in/tools/microsoft-tenant-id-lookup)
+- [Uptime and SLA calculator](https://www.thewhiteguava.in/tools/uptime-calculator)
+
+## Company
+- [Working with companies outside India](https://www.thewhiteguava.in/global)
+- [About](https://www.thewhiteguava.in/about)
+- [How we work](https://www.thewhiteguava.in/how-we-work)
+- [FAQ](https://www.thewhiteguava.in/faq)
+- [Book a consultation](https://www.thewhiteguava.in/book-consultation)
+
+## Careers
+- [Open roles](https://www.thewhiteguava.in/careers): internships in AI engineering, full stack development, business development and sales, and digital marketing, in Bengaluru. Unpaid for 3 months, then paid on performance, with a possible PPO after 6 months.
+
+## Services in detail
+- [Cloud migration](https://www.thewhiteguava.in/services/cloud-migration-services)
+- [Azure consulting](https://www.thewhiteguava.in/services/azure-consulting-services)
+- [AWS consulting](https://www.thewhiteguava.in/services/aws-consulting-services)
+- [DevOps consulting](https://www.thewhiteguava.in/services/devops-consulting-services)
+- [Power BI consulting](https://www.thewhiteguava.in/services/power-bi-consulting-services)
+- [Data engineering](https://www.thewhiteguava.in/services/data-engineering-services)
+- [AI development](https://www.thewhiteguava.in/services/ai-development-services)
+- [AI chatbot development](https://www.thewhiteguava.in/services/ai-chatbot-development)
+- [AI consulting](https://www.thewhiteguava.in/services/ai-consulting-services)
+- [Office 365 migration](https://www.thewhiteguava.in/services/office-365-migration)
+- [SharePoint development](https://www.thewhiteguava.in/services/sharepoint-development-services)
+
+## Microsoft product guides
+- [What is Copilot Studio](https://www.thewhiteguava.in/blog/what-is-copilot-studio)
+- [What is Microsoft Intune](https://www.thewhiteguava.in/blog/what-is-microsoft-intune)
+- [What is Microsoft Purview](https://www.thewhiteguava.in/blog/what-is-microsoft-purview)

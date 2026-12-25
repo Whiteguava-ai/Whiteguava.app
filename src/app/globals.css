@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/*
+ * WhiteGuava design system: light.
+ * White and cool grey surfaces, charcoal type, logo red as the one accent.
+ */
+@theme {
+  --color-bg: #ffffff;
+  --color-bg-2: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #eceef1;
+  --color-line: rgb(23 25 29 / 0.1);
+  --color-line-2: rgb(23 25 29 / 0.2);
+  --color-fg: #17191d;
+  --color-fg-2: #50555e;
+  --color-fg-3: #6a6f79;
+  --color-red: #c8102e;
+  --color-red-2: #a90c25;
+  --color-red-soft: #c8102e;
+  --color-red-deep: #860018;
+  --color-charcoal: #1f2226;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --shadow-soft: 0 1px 2px rgb(23 25 29 / 0.05), 0 12px 32px -12px rgb(23 25 29 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(23 25 29 / 0.05), 0 30px 60px -24px rgb(23 25 29 / 0.28);
+
+  --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-orbit: spin 48s linear infinite;
+  --animate-orbit-back: spin 48s linear infinite reverse;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -9px, 0); }
+  }
+  @keyframes travel {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --radius: 1.75rem;
+  --header-h: 6rem;
+}
+
+/* Dark surfaces re-point the tokens, so every utility inside adapts. */
+.on-dark {
+  --color-fg: #ffffff;
+  --color-fg-2: #c3c7ce;
+  --color-fg-3: #9ba0a9;
+  --color-line: rgb(255 255 255 / 0.13);
+  --color-line-2: rgb(255 255 255 / 0.26);
+  --color-red-soft: #ff7587;
+  color: #fff;
+}
+.on-red {
+  --color-fg: #ffffff;
+  --color-fg-2: rgb(255 255 255 / 0.88);
+  --color-fg-3: rgb(255 255 255 / 0.8);
+  --color-line: rgb(255 255 255 / 0.2);
+  --color-line-2: rgb(255 255 255 / 0.4);
+  --color-red-soft: #ffffff;
+  color: #fff;
+}
+
+html {
+  background: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-fg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--color-red); color: #fff; }
+
+/* ---------- Layout ---------- */
+@utility shell {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility section {
+  padding-block: clamp(5rem, 9.5vw, 9rem);
+}
+
+/* ---------- Type ---------- */
+@utility t-hero {
+  font-weight: 700;
+  font-size: clamp(2.85rem, 5.7vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+@utility t-h1 {
+  font-weight: 700;
+  font-size: clamp(2.5rem, 4.7vw, 4.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+@utility t-h2 {
+  font-weight: 700;
+  font-size: clamp(2.1rem, 3.9vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+@utility t-h3 {
+  font-weight: 650;
+  font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+}
+@utility t-lead {
+  font-size: clamp(1.08rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--color-fg-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Reveals ---------- */
+.reveal-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.05em 0.14em;
+  margin: 0 -0.05em -0.14em;
+}
+.reveal-word > span {
+  display: inline-block;
+  transform: translate3d(0, 115%, 0);
+  transition: transform 1s var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+.is-in .reveal-word > span { transform: none; }
+
+.fade-up {
+  opacity: 0;
+  transform: translate3d(0, 1.75rem, 0);
+  transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+.fade-up.is-in { opacity: 1; transform: none; }
+
+/* ---------- Surfaces (in a layer, so utilities can override) ---------- */
+@layer components {
+.card {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.fill-red { background: linear-gradient(150deg, #dc1f3e 0%, var(--color-red) 42%, #9c0a22 100%); }
+.fill-dark { background: linear-gradient(150deg, #33373d 0%, var(--color-charcoal) 55%, #15171a 100%); }
+.tile {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #17191d;
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow-soft);
+}
+}
+
+/* List items darken as they reach the middle of the screen. Browsers without view timelines show them plainly. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .lit { animation: lit linear both; animation-timeline: view(); }
+  }
+}
+@keyframes lit { 0%, 12% { opacity: 0.12; } 36%, 66% { opacity: 1; } 90%, 100% { opacity: 0.12; } }
+
+/* Still picture where the ribbon cannot be drawn. */
+.no-gl [data-slot] { background: url(/brand/hero-ribbons.webp) center top / auto 130% no-repeat; }
+.no-gl [data-home-hero] { background: url(/brand/hero-ribbons.webp) top center / max(100%, 56rem) auto no-repeat; }
+
+/* ---------- Ask WhiteGuava ---------- */
+/* Opening it clears the page away, so only the ribbon is left. Opacity only: a transform would unpin the header. */
+[data-page] { transition: opacity 0.55s var(--ease-out), visibility 0s; }
+[data-asking] [data-page] { opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s 0.45s; }
+.ask-scene { opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+.ask-scene.is-open { opacity: 1; visibility: visible; transition: opacity 0.6s ease 0.2s, visibility 0s; }
+.ask-rise { transform: translate3d(0, 2.5rem, 0); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; }
+.is-open .ask-rise { transform: none; opacity: 1; transition: transform 1.1s var(--ease-out), opacity 0.8s ease; transition-delay: calc(0.3s + var(--d, 0s)); }
+.ask-field { field-sizing: content; }
+.ask-field:focus-visible { outline: none; }
+.ask-scroll { scrollbar-width: none; mask-image: linear-gradient(#0000, #000 0.75rem, #000 calc(100% - 2.5rem), #0000); }
+.ask-word { display: inline-block; white-space: pre; animation: ask-word 0.7s var(--ease-out) both; }
+@keyframes ask-word { from { opacity: 0; transform: translate3d(0, 0.6em, 0); filter: blur(6px); } }
+.ask-wait { width: fit-content; background: linear-gradient(90deg, var(--color-fg-3) 30%, var(--color-red) 50%, var(--color-fg-3) 70%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ask-wait 1.6s linear infinite; }
+@keyframes ask-wait { to { background-position: 0 0; } }
+@media (max-width: 1023px) { [data-brief] .ask-launch { display: none; } }
+.brief-blank { field-sizing: content; max-width: 100%; border-bottom: 2px solid var(--color-line-2); background: transparent; padding: 0 0.12em; line-height: 1.25; font-weight: 700; color: var(--color-red); outline: none; transition: border-color 0.3s ease; }
+.brief-blank::placeholder { color: var(--color-fg-3); font-weight: 500; opacity: 1; }
+.brief-blank:hover { border-color: var(--color-fg-3); }
+.brief-blank:focus { border-color: var(--color-red); }
+.brief-blank:focus-visible { outline: none; box-shadow: 0 2px 0 var(--color-red); border-radius: 0; }
+.brief-blank.is-bad { border-color: var(--color-red); background: rgb(200 16 46 / 0.07); }
+.brief-mic.is-on::before, .brief-mic.is-on::after { content: ''; position: absolute; inset: 0; border-radius: 999px; background: var(--color-red); opacity: 0.35; z-index: -1; animation: brief-ring 1.8s var(--ease-out) infinite; }
+.brief-mic.is-on { isolation: isolate; }
+.brief-mic.is-on::after { animation-delay: 0.9s; }
+@keyframes brief-ring { to { transform: scale(2); opacity: 0; } }
+.brief-step { animation: swap 0.8s var(--ease-out) var(--d, 0s) both; }
+.brief-line { transform-origin: top; animation: brief-line 0.9s var(--ease-in-out) calc(var(--d, 0s) + 0.25s) both; }
+@keyframes brief-line { from { transform: scaleY(0); } }
+.ask-launch { transition: transform 0.6s var(--ease-out), opacity 0.35s ease, visibility 0s; }
+.ask-launch.is-gone { transform: scale(0.4); opacity: 0; visibility: hidden; transition: transform 0.45s var(--ease-in-out), opacity 0.35s ease, visibility 0s 0.45s; }
+.ask-launch:focus-visible { border-radius: 999px; }
+.no-gl .ask-still { display: block; }
+
+/* Bars grow from the baseline when their panel mounts or changes. */
+.bar-grow { transform-origin: bottom; animation: bar-grow 0.9s var(--ease-out) both; animation-delay: var(--d, 0s); }
+@keyframes bar-grow { from { transform: scaleY(0); } }
+.swap { animation: swap 0.6s var(--ease-out) both; }
+@keyframes swap { from { opacity: 0; transform: translate3d(0, 0.9rem, 0); } }
+
+:focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; border-radius: 8px; }
+.on-dark :focus-visible, .on-red :focus-visible { outline-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-word > span, .fade-up { transform: none !important; opacity: 1 !important; transition: none !important; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}
+@media print {
+  .reveal-word > span, .fade-up { transform: none !important; opacity: 1 !important; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
