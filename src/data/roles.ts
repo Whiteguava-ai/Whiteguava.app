@@ -6,9 +6,14 @@ export type Role = {
   /** Last words of the title, shown in red. */
   accent: string;
   team: string;
-  type: 'INTERN';
+  /** The names Google uses for job types. */
+  type: 'INTERN' | 'FULL_TIME';
   typeLabel: string;
   pay: string;
+  /** How many people we are hiring. Left out when we have not said. */
+  seats?: number;
+  /** Date the role went up, when it is later than ROLES_POSTED. */
+  posted?: string;
   short: string;
   metaTitle: string;
   metaDescription: string;
@@ -27,6 +32,8 @@ export type Role = {
 export const ROLES_POSTED = '2026-12-25';
 /** The same terms for every internship. Change them here and every page follows. */
 export const INTERN_PAY = 'Unpaid for 3 months, then paid on performance';
+/** Jobs have no published salary yet. Put the figure here, or on one role, once it is agreed. */
+export const JOB_PAY = 'Discussed with you before any offer';
 export const INTERN_PATH = [
   { when: 'Months 1 to 3', title: 'Learn', what: 'You learn by working on real things with our team. These three months are unpaid.' },
   { when: 'Months 4 to 6', title: 'Earn', what: 'Pay starts, and the amount depends on how you perform. We agree it with you before month four begins.' },
@@ -35,6 +42,161 @@ export const INTERN_PATH = [
 export const ROLE_PLACE = 'Bengaluru, India';
 
 export const ROLES: Role[] = [
+  {
+    slug: 'founding-engineer', title: 'Founding Engineer', accent: 'Engineer', team: 'Technology', type: 'FULL_TIME', typeLabel: 'Full-time job', pay: JOB_PAY, seats: 1, posted: '2026-12-29',
+    short: 'Shape the product and its architecture from day one.',
+    metaTitle: 'Founding Engineer Job in Bengaluru | WhiteGuava',
+    metaDescription: 'Founding engineer job at WhiteGuava in Bengaluru. Shape the product and its architecture from day one. One seat, freshers welcome. Apply online.',
+    shape: 'steps', word: 'begin',
+    intro: 'Early choices stay in a product for years. You will help make them: what we build first, how the parts fit together, and what we leave out. You will write a lot of the code yourself and live with the results.',
+    work: [
+      'Work with the founders to decide what to build next and what can wait.',
+      'Design the architecture: data, APIs, sign-in, hosting and how the parts talk to each other.',
+      'Write production code across the front end, the back end and the AI features.',
+      'Set up the basics everyone relies on: code review, tests, releases, logs and backups.',
+      'Join client conversations, so what we build matches how people work.',
+      'Write down why we chose something, so the next engineer can follow it.',
+    ],
+    need: [
+      'Something real you have built and can explain from the database to the screen. College and personal projects count.',
+      'Strong basics in one language such as TypeScript or Python, and in SQL.',
+      'Clear thinking about trade-offs: what is simple now, and what will hurt later.',
+      'Comfort with open questions and plans that change.',
+      'The habit of finishing: tested, released and looked after.',
+    ],
+    plus: ['A product of your own that people have used', 'Azure or AWS', 'Apps or agents that use AI models', 'Open-source work', 'Experience in a very small team'],
+    tools: [
+      { group: 'Front end', items: ['React', 'Next.js', 'TypeScript'] },
+      { group: 'Back end', items: ['Node.js', 'Python', 'PostgreSQL', 'REST APIs'] },
+      { group: 'AI', items: ['Azure OpenAI', 'Azure AI Foundry', 'Vector search'] },
+      { group: 'Delivery', items: ['GitHub', 'GitHub Copilot', 'Docker', 'Azure'] },
+    ],
+    start: [
+      { when: 'First month', what: 'Learn the product and the code, release your first changes and tell us what you would do differently.' },
+      { when: 'Second month', what: 'Take charge of one core part of the product, from its design to its releases.' },
+      { when: 'Third month', what: 'Agree the technical plan for the next stage with the founders, and start building it.' },
+    ],
+    ask: [
+      { q: 'What have you built from nothing?', hint: 'What it does, who used it, and a link if there is one' },
+      { q: 'Which technical decision in it would you change today?', hint: 'What you chose, and what you know now' },
+    ],
+  },
+  {
+    slug: 'full-stack-developer', title: 'Full-Stack Developer', accent: 'Developer', team: 'Technology', type: 'FULL_TIME', typeLabel: 'Full-time job', pay: JOB_PAY, seats: 5, posted: '2026-12-29',
+    short: 'Build web apps end to end, front to back.',
+    metaTitle: 'Full-Stack Developer Jobs in Bengaluru | WhiteGuava',
+    metaDescription: 'Full-stack developer jobs in Bengaluru with React, Next.js and Node.js. Build web apps end to end. Five seats, freshers welcome. Apply online.',
+    shape: 'gears', word: 'ship',
+    intro: 'You will take features the whole way: the table in the database, the API, the screen, and the release. You own what you ship, so you also hear from the people who use it and make it better.',
+    work: [
+      'Build web apps and dashboards with React, Next.js and TypeScript.',
+      'Design the APIs and databases behind them.',
+      'Connect apps to Microsoft 365, payment, messaging and AI services.',
+      'Write tests, review code and release in small, safe steps.',
+      'Find and fix problems in live apps, then stop them from coming back.',
+      'Keep every page fast and easy to use, on a low-cost phone as well as a laptop.',
+    ],
+    need: [
+      'Good JavaScript or TypeScript, and at least one app built in React.',
+      'Backend practice with Node.js or Python.',
+      'SQL: you can design a few tables and query them.',
+      'Everyday Git, and clear written communication.',
+      'Projects you can show and explain. Freshers are welcome.',
+    ],
+    plus: ['Next.js in a live project', 'Azure, AWS or Vercel', 'Automated tests with Playwright or similar', 'Sign-in and permissions', 'Apps that use AI models'],
+    tools: [
+      { group: 'Front end', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
+      { group: 'Back end', items: ['Node.js', 'Python', 'PostgreSQL', 'REST APIs'] },
+      { group: 'Cloud', items: ['Azure', 'AWS', 'Vercel', 'Docker'] },
+      { group: 'Everyday', items: ['GitHub', 'GitHub Copilot', 'Figma', 'Playwright'] },
+    ],
+    start: [
+      { when: 'First month', what: 'Get to know the codebase and release fixes and small features.' },
+      { when: 'Second month', what: 'Build a full feature yourself: database, API and screen.' },
+      { when: 'Third month', what: 'Look after one part of an app, including its releases and its bugs.' },
+    ],
+    ask: [
+      { q: 'Which app have you built from front to back?', hint: 'Your part in it, and a link if people can open it' },
+      { q: 'How did you design its database or API?', hint: 'A few lines on what you chose and why' },
+    ],
+  },
+  {
+    slug: 'business-development-gtm', title: 'Business Development & GTM', accent: '& GTM', team: 'Sales', type: 'FULL_TIME', typeLabel: 'Full-time job', pay: JOB_PAY, seats: 3, posted: '2026-12-29',
+    short: 'Find customers and take our products to market.',
+    metaTitle: 'Business Development & GTM Jobs, Bengaluru | WhiteGuava',
+    metaDescription: 'Business development and go-to-market (GTM) jobs in Bengaluru. Find customers and take our products to market. Three seats, freshers welcome.',
+    shape: 'coins', word: 'reach',
+    intro: 'GTM means go-to-market: deciding who a product is for, how to reach them and what to say. You will do that and the selling too, so what you hear from customers on Monday can change the pitch by Tuesday.',
+    work: [
+      'Decide with us which kinds of company each product should go to first.',
+      'Find the right people in those companies and start conversations by phone, email, LinkedIn and in person.',
+      'Run first meetings and demos, and learn what the customer needs.',
+      'Prepare proposals with our engineers and follow each one through to a clear yes or no.',
+      'Try different messages and channels, and keep the ones that bring replies.',
+      'Bring customer feedback to the product team, and keep the CRM up to date.',
+    ],
+    need: [
+      'Clear, confident spoken and written English. Kannada, Hindi or another Indian language helps a lot.',
+      'Comfort with calling and meeting people you do not know.',
+      'Honesty about what a product can and cannot do.',
+      'Organised follow-up and simple, accurate notes.',
+      'Interest in software and AI. Freshers are welcome, and we will teach you the products.',
+    ],
+    plus: ['Any sales, fundraising or event experience', 'Your own network in Bengaluru or a target industry', 'A product, page or event you have helped launch', 'Knowledge of Microsoft 365 or Azure'],
+    tools: [
+      { group: 'Finding people', items: ['LinkedIn', 'Google Search', 'Trade directories'] },
+      { group: 'Keeping track', items: ['CRM', 'Excel', 'Outlook'] },
+      { group: 'Meeting and pitching', items: ['Microsoft Teams', 'PowerPoint', 'Canva'] },
+      { group: 'Working faster', items: ['Microsoft Copilot', 'ChatGPT'] },
+    ],
+    start: [
+      { when: 'First month', what: 'Learn the products, join client calls and choose your first group of companies.' },
+      { when: 'Second month', what: 'Run your own outreach and first meetings, and see which message works.' },
+      { when: 'Third month', what: 'Manage your own list of deals, and share a simple plan for reaching more companies like them.' },
+    ],
+    ask: [
+      { q: 'Tell us about a time you persuaded someone.', hint: 'A sale, a sponsor, a team, or anyone who first said no' },
+      { q: 'How would you find our next ten customers?', hint: 'Who they are, and how you would reach them' },
+    ],
+  },
+  {
+    slug: 'operations-executive', title: 'Operations Executive', accent: 'Executive', team: 'Operations', type: 'FULL_TIME', typeLabel: 'Full-time job', pay: JOB_PAY, seats: 1, posted: '2026-12-29',
+    short: 'Keep people, projects and processes on track.',
+    metaTitle: 'Operations Executive Job in Bengaluru | WhiteGuava',
+    metaDescription: 'Operations executive job at WhiteGuava in Bengaluru. Keep people, projects and processes on track. One seat, freshers welcome. Apply online.',
+    shape: 'infinity', word: 'order',
+    intro: 'Good work gets lost when nobody knows who is doing what by when. You will be the person who knows. You keep projects moving, paperwork in order and the team free to do its job.',
+    work: [
+      'Track project tasks and dates, and chase what is late before it becomes a problem.',
+      'Plan meetings, take notes and make sure each action has an owner.',
+      'Help with hiring: applications, interview times and joining papers.',
+      'Keep documents, invoices, vendor details and records complete and easy to find.',
+      'Write simple checklists for work we repeat, and improve them as we learn.',
+      'Answer everyday questions from clients and the team, or pass them to the right person.',
+    ],
+    need: [
+      'Organised by habit, with an eye for small mistakes.',
+      'Clear, polite spoken and written English.',
+      'Comfort with Excel or Google Sheets.',
+      'Care with private information about people and money.',
+      'The confidence to remind anyone, founders included. Freshers are welcome.',
+    ],
+    plus: ['Organising a college event, club or team', 'Basics of accounts, GST or HR paperwork', 'A project tool such as Planner, Trello or Jira', 'Kannada, Hindi or another Indian language'],
+    tools: [
+      { group: 'Planning', items: ['Microsoft Planner', 'Outlook', 'Microsoft Teams'] },
+      { group: 'Records', items: ['Excel', 'Word', 'SharePoint'] },
+      { group: 'Working faster', items: ['Microsoft Copilot', 'ChatGPT'] },
+    ],
+    start: [
+      { when: 'First month', what: 'Learn how we work, and take over meeting notes, calendars and task lists.' },
+      { when: 'Second month', what: 'Run the weekly project check, and put our documents in order.' },
+      { when: 'Third month', what: 'Look after everyday operations, and fix one process that slows us down.' },
+    ],
+    ask: [
+      { q: 'Tell us about something messy you put in order.', hint: 'An event, a project, a shared folder, anything' },
+      { q: 'How do you keep track of many tasks at once?', hint: 'The method you really use' },
+    ],
+  },
   {
     slug: 'ai-engineer-intern', title: 'AI Engineer Intern', accent: 'Intern', team: 'Technology', type: 'INTERN', typeLabel: 'Internship, 6 months', pay: INTERN_PAY,
     short: 'Learn to build AI agents that read documents, answer questions and get real work done for businesses.',
@@ -153,8 +315,8 @@ export const ROLES: Role[] = [
     ],
   },
   {
-    slug: 'digital-marketing-intern', title: 'Digital Marketing Intern', accent: 'Intern', team: 'Marketing', type: 'INTERN', typeLabel: 'Internship, 6 months', pay: INTERN_PAY,
-    short: 'Hands-on marketing from the first week: search, social media, content and real numbers.',
+    slug: 'digital-marketing-intern', title: 'Digital Marketing Intern', accent: 'Intern', team: 'Marketing', type: 'INTERN', typeLabel: 'Internship, 6 months', pay: INTERN_PAY, seats: 3,
+    short: 'Run content, social media and campaigns, and learn from real numbers.',
     metaTitle: 'Digital Marketing Internship in Bengaluru | WhiteGuava',
     metaDescription: 'Digital marketing internship in Bengaluru: SEO, social and content. Unpaid for 3 months, then paid on performance, PPO possible after 6.',
     shape: 'bubble', word: 'share',
@@ -191,5 +353,10 @@ export const ROLES: Role[] = [
     ],
   },
 ];
+
+export const isIntern = (r: Role) => r.type === 'INTERN';
+export const JOBS = ROLES.filter((r) => !isIntern(r));
+export const INTERNSHIPS = ROLES.filter(isIntern);
+export const seatsLabel = (n: number) => `${n} ${n === 1 ? 'seat' : 'seats'}`;
 
 export const getRole = (slug: string) => ROLES.find((r) => r.slug === slug);

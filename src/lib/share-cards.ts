@@ -32,7 +32,7 @@ const pages: [string, ShareCard][] = [
   ...SERVICES.map((s): [string, ShareCard] => [`/services/${s.slug}`, { title: s.headline, kicker: s.name, shape: SERVICE_LOOK[s.slug].shape }]),
   ...FOCUS.map((f): [string, ShareCard] => [`/services/${f.slug}`, { title: f.title, kicker: f.name, shape: f.shape }]),
   ...INDUSTRIES.map((i): [string, ShareCard] => [`/industries/${i.slug}`, { title: i.headline, kicker: i.name, shape: INDUSTRY_LOOK[i.slug].shape }]),
-  ...ROLES.map((r): [string, ShareCard] => [`/careers/${r.slug}`, { title: r.title, kicker: 'Internship', shape: r.shape }]),
+  ...ROLES.map((r): [string, ShareCard] => [`/careers/${r.slug}`, { title: r.title, kicker: r.type === 'INTERN' ? 'Internship' : 'Job', shape: r.shape }]),
   ...TOOLS.map((t): [string, ShareCard] => [`/tools/${t.slug}`, { title: t.name, kicker: 'Free tool', shape: t.shape }]),
   ...GUIDES.map((g): [string, ShareCard] => [`/blog/${g.slug}`, { title: g.title, kicker: 'Guide', shape: TOPIC_SHAPE[g.topic] }]),
 ];

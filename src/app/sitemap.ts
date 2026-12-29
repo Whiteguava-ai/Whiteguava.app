@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SERVICES.map((s) => ({ url: absolute(`/services/${s.slug}`), lastModified: UPDATED, priority: 0.9 })),
     ...FOCUS.map((f) => ({ url: absolute(`/services/${f.slug}`), lastModified: new Date('2026-12-25'), priority: 0.9 })),
     ...INDUSTRIES.map((i) => ({ url: absolute(`/industries/${i.slug}`), lastModified: UPDATED, priority: 0.7 })),
-    ...ROLES.map((r) => ({ url: absolute(`/careers/${r.slug}`), lastModified: new Date(ROLES_POSTED), priority: 0.6 })),
+    ...ROLES.map((r) => ({ url: absolute(`/careers/${r.slug}`), lastModified: new Date(r.posted ?? ROLES_POSTED), priority: 0.6 })),
     ...TOOLS.map((t) => ({ url: absolute(`/tools/${t.slug}`), lastModified: new Date(TOOLS_UPDATED), priority: 0.9 })),
     ...GUIDES.map((g) => ({ url: absolute(`/blog/${g.slug}`), lastModified: new Date(g.updated), priority: 0.8 })),
   ];

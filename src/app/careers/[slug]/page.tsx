@@ -7,7 +7,7 @@ import Reveal from '@/components/motion/Reveal';
 import PageHero from '@/components/sections/PageHero';
 import JsonLd from '@/components/seo/JsonLd';
 import Sheet from '@/components/thread/Sheet';
-import { getRole, ROLE_PLACE, ROLES } from '@/data/roles';
+import { getRole, isIntern, ROLE_PLACE, ROLES, seatsLabel } from '@/data/roles';
 import { graph, jobSchema, pageMetadata } from '@/lib/seo';
 import { CAREERS_EMAIL } from '@/lib/site';
 
@@ -39,12 +39,13 @@ function Points({ title, items }: { title: string; items: string[] }) {
 export default async function RolePage({ params }: PageProps<'/careers/[slug]'>) {
   const r = getRole((await params).slug);
   if (!r) notFound();
-  const facts = [['Team', r.team], ['Type', r.typeLabel], ['Place', ROLE_PLACE], ['Pay', r.pay]];
+  const intern = isIntern(r);
+  const facts = [['Team', r.team], ['Type', r.seats ? `${r.typeLabel}, ${seatsLabel(r.seats)}` : r.typeLabel], ['Place', ROLE_PLACE], ['Pay', r.pay]];
   return (
     <>
       <JsonLd data={graph(jobSchema(r))} />
       <PageHero compact shape={r.shape} word={r.word} crumbs={[{ name: 'Careers', path: '/careers' }, { name: r.title, path: `/careers/${r.slug}` }]} title={r.title} accent={r.accent} lead={r.short}>
-        <a href="#apply" className="inline-flex h-14 items-center rounded-full bg-red px-8 font-semibold text-white transition-colors hover:bg-red-2">Apply for this internship</a>
+        <a href="#apply" className="inline-flex h-14 items-center rounded-full bg-red px-8 font-semibold text-white transition-colors hover:bg-red-2">Apply for this {intern ? 'internship' : 'job'}</a>
       </PageHero>
       <Sheet>
         <div className="shell py-14 md:py-24">
@@ -74,8 +75,12 @@ export default async function RolePage({ params }: PageProps<'/careers/[slug]'>)
               <ul className="mt-6 divide-y divide-line border-y border-line text-lg">{r.plus.map((x) => <li key={x} className="py-4 font-medium">{x}</li>)}</ul>
             </div>
           </div>
-          <h2 className="t-h3 mb-9 mt-20 lg:mt-28">Pay, and what comes after</h2>
-          <Path />
+          {intern && (
+            <>
+              <h2 className="t-h3 mb-9 mt-20 lg:mt-28">Pay, and what comes after</h2>
+              <Path />
+            </>
+          )}
           <h2 className="t-h3 mt-20 lg:mt-28">Your first three months</h2>
           <ol className="mt-9 grid gap-8 md:grid-cols-3">
             {r.start.map((s, i) => <Reveal as="li" key={s.when} delay={i * 0.07} className="border-t-2 border-red pt-6"><p className="text-[1.35rem] font-bold tracking-[-0.02em]">{s.when}</p><p className="mt-2.5 leading-relaxed text-fg-2">{s.what}</p></Reveal>)}

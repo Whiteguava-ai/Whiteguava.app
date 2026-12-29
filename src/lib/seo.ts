@@ -221,9 +221,10 @@ export function jobSchema(r: Role) {
   return {
     '@type': 'JobPosting',
     title: r.title,
-    description: `<p>${r.intro}</p>${list('What you will do', r.work)}${list('What you bring', r.need)}${list('Nice to have', r.plus)}${list('Tools', r.tools.flatMap((t) => t.items))}<p>Type: ${r.typeLabel}. Pay: ${r.pay}. A pre-placement offer (PPO) is possible after 6 months, based on performance.</p>`,
-    datePosted: ROLES_POSTED,
+    description: `<p>${r.intro}</p>${list('What you will do', r.work)}${list('What you bring', r.need)}${list('Nice to have', r.plus)}${list('Tools', r.tools.flatMap((t) => t.items))}<p>Type: ${r.typeLabel}. Pay: ${r.pay}.${r.type === 'INTERN' ? ' A pre-placement offer (PPO) is possible after 6 months, based on performance.' : ''}</p>`,
+    datePosted: r.posted ?? ROLES_POSTED,
     employmentType: r.type,
+    ...(r.seats && { totalJobOpenings: r.seats }),
     directApply: true,
     url: absolute(`/careers/${r.slug}`),
     identifier: { '@type': 'PropertyValue', name: SITE_NAME, value: r.slug },

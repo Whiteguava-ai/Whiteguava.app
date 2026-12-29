@@ -57,7 +57,7 @@
 - [Book a consultation](https://www.thewhiteguava.in/book-consultation)
 
 ## Careers
-- [Open roles](https://www.thewhiteguava.in/careers): internships in AI engineering, full stack development, business development and sales, and digital marketing, in Bengaluru. Unpaid for 3 months, then paid on performance, with a possible PPO after 6 months.
+- [Open roles](https://www.thewhiteguava.in/careers): full-time jobs (founding engineer, full-stack developer, business development and GTM, operations executive) and internships (AI engineering, full stack development, business development and sales, digital marketing) in Bengaluru. Freshers preferred. Internships are unpaid for 3 months, then paid on performance, with a possible PPO after 6 months.
 
 ## Services in detail
 - [Cloud migration](https://www.thewhiteguava.in/services/cloud-migration-services)

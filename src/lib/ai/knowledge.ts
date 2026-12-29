@@ -45,7 +45,7 @@ export function buildKnowledgeBase(): string {
   parts.push(`HOW WE WORK (${SITE_URL}/how-we-work): ${PROCESS.map((p, i) => `${i + 1}. ${p.title}: ${p.body}`).join(' ')}`);
   parts.push(GUIDES.map((g) => `GUIDE: ${g.title} (${SITE_URL}/blog/${g.slug}): ${g.answer}`).join('\n'));
   parts.push(`FREE TOOLS (${SITE_URL}/tools), no sign-up:\n${TOOLS.map((t) => `- ${t.name} (${SITE_URL}/tools/${t.slug}): ${t.lead}`).join('\n')}`);
-  parts.push(`OPEN ROLES (${SITE_URL}/careers), apply on each page:\n${ROLES.map((r) => `- ${r.title} (${SITE_URL}/careers/${r.slug}): ${r.typeLabel}, ${ROLE_PLACE}, pay: ${r.pay}, a job offer (PPO) is possible after 6 months but not automatic. ${r.short}`).join('\n')}`);
+  parts.push(`OPEN ROLES (${SITE_URL}/careers), apply on each page:\n${ROLES.map((r) => `- ${r.title} (${SITE_URL}/careers/${r.slug}): ${r.typeLabel}, ${ROLE_PLACE}, pay: ${r.pay}${r.seats ? `, open seats: ${r.seats}` : ''}${r.type === 'INTERN' ? ', a job offer (PPO) is possible after 6 months but not automatic' : ''}. ${r.short}`).join('\n')}`);
   parts.push(`OUTSIDE INDIA (${SITE_URL}/global): the team is in Bengaluru and works remotely for companies in the US, UK, Europe and UAE on licence reviews, migrations, Azure, AWS, data and managed support. It cannot sell Microsoft licences to customers outside India, because Microsoft limits each reseller to its own region.`);
   parts.push(HOME_FAQS.map((f) => `Q: ${f.q} A: ${f.a}`).join('\n'));
   return parts.join('\n\n');
