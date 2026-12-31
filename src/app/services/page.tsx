@@ -13,7 +13,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { graph, itemListSchema, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'IT, Cloud, Data and AI Services in Bangalore',
+  title: 'Microsoft, Cloud, IT and AI Services in Bangalore',
   description: 'Microsoft 365, Copilot, Azure, AWS, Microsoft Fabric, Power BI, security and managed support for Indian businesses, from one team in Bengaluru.',
   path: '/services',
 });
@@ -41,7 +41,15 @@ export default function ServicesPage() {
       <Sheet>
         <nav aria-label="All services" className="shell pt-[clamp(4rem,8vw,7rem)]">
           <h2 className="t-h2 max-w-[16ch]">Looking for something specific?</h2>
-          <FocusLinks items={FOCUS} />
+          {SERVICES.map((s) => {
+            const items = FOCUS.filter((f) => f.parent === s.slug);
+            return items.length > 0 && (
+              <section key={s.slug} className="mt-12" aria-labelledby={`list-${s.slug}`}>
+                <h3 id={`list-${s.slug}`} className="t-h3">{s.name}</h3>
+                <FocusLinks items={items} />
+              </section>
+            );
+          })}
         </nav>
         <Platforms />
       </Sheet>

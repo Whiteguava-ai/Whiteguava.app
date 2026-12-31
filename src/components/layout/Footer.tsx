@@ -18,6 +18,9 @@ export default function Footer() {
             {a.locality}, {a.region} {a.postalCode}, {a.country}
           </address>
           <ul className="mt-5 space-y-1">
+            {LEGAL_ENTITY.phones.map((p) => (
+              <li key={p.tel}><a href={`tel:${p.tel}`} className="font-semibold hover:text-red">{p.display}</a></li>
+            ))}
             {CONTACT_EMAILS.map((e) => (
               <li key={e}>
                 <a href={`mailto:${e}`} className="font-semibold text-red hover:underline">{e}</a>
@@ -48,7 +51,7 @@ export default function Footer() {
           </ul>
         </nav>
         <div className="flex flex-col gap-5 border-t border-line py-7 text-sm text-fg-2 lg:flex-row lg:items-center lg:justify-between">
-          <p>© 2026 {LEGAL_ENTITY.name}, LLPIN {LEGAL_ENTITY.llpin}</p>
+          <p>© 2026 {LEGAL_ENTITY.name}, LLPIN {LEGAL_ENTITY.llpin}, registered with limited liability{LEGAL_ENTITY.gstin && `. GSTIN ${LEGAL_ENTITY.gstin}`}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {LEGAL_LINKS.map((l) => (
               <li key={l.href}><Link href={l.href} className="hover:text-red">{l.label}</Link></li>

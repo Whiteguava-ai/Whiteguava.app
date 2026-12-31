@@ -1,3 +1,5 @@
+import { microsoftPartnerAnswer } from '@/lib/site';
+
 export const PROCESS = [
   { title: 'Assess', body: 'We review your current cloud, data, security and AI readiness, and the business problems worth solving first.' },
   { title: 'Design', body: 'A target architecture and a phased roadmap with costs, timelines and the value each phase delivers.' },
@@ -24,9 +26,11 @@ export const CONSULT_STEPS = [
 ];
 
 export const HOME_FAQS = [
-  { q: 'What does WhiteGuava do?', a: 'WhiteGuava is a cloud, data and AI services company in Bengaluru. We deliver Microsoft 365 and Copilot, Azure and AWS cloud infrastructure, Microsoft Fabric and Power BI analytics, security, managed support, cloud marketplace advice and ready-to-deploy AI agents for businesses across India.' },
+  { q: 'What does WhiteGuava do?', a: 'WhiteGuava is a cloud, data and AI services company in Bengaluru. We deliver Microsoft 365 and Copilot, Azure and AWS cloud infrastructure, Microsoft Fabric and Power BI analytics, security, managed support, AI and WhatsApp automation, and custom ERP and CRM software for businesses across India.' },
+  { q: 'Do you build custom ERP and CRM software?', a: 'Yes. We set up Guava ERP and Guava CRM on your own cloud and change them around your process. You pay once for the setup and there is no fee for each user. Server, support and later changes are separate.' },
+  { q: 'Can you automate WhatsApp and repeated office work?', a: 'Yes. We build order updates, bookings, reminders, invoice entry, reports and approvals that connect to the systems you already use. A person approves the steps where a mistake would be costly.' },
   { q: 'Do you work with both Microsoft Azure and AWS?', a: 'Yes. We design, migrate and manage environments on both, and recommend the platform that best fits your workloads, skills and costs.' },
-  { q: 'Are you a Microsoft Partner?', a: 'We are joining the Microsoft AI Cloud Partner Program as a Cloud Solution Provider indirect reseller. We will update this answer once enrolment is complete.' },
+  { q: 'Are you a Microsoft Partner?', a: microsoftPartnerAnswer() },
   { q: 'Which industries do you serve?', a: 'We focus on manufacturing, retail and D2C, healthcare and BFSI, and also work with services, education and logistics businesses.' },
   { q: 'Do you work with small and mid-sized businesses?', a: 'Yes. We scope work in phases so you can start small and expand as value is proven.' },
   { q: 'Where is WhiteGuava based?', a: 'We are based in Bengaluru, Karnataka, and work with clients across India, delivering remotely and on site where needed.' },

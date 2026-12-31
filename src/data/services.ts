@@ -1,3 +1,5 @@
+import { msActive } from '@/lib/site';
+
 export type Service = {
   slug: string;
   name: string;
@@ -195,7 +197,7 @@ export const SERVICES: Service[] = [
     ],
     outcomes: ['No paying for seats nobody uses', 'The right plan for each team, not one plan for all', 'Fewer overlapping tools and renewals', 'Clear visibility of cloud spend'],
     faqs: [
-      { q: 'Can we buy Microsoft licences from WhiteGuava?', a: 'We are joining the Microsoft AI Cloud Partner Program as a Cloud Solution Provider indirect reseller. Until that enrolment is complete we advise on plans and help you buy through your current provider or directly from Microsoft, and we will tell you when direct billing through WhiteGuava is available.' },
+      { q: 'Can we buy Microsoft licences from WhiteGuava?', a: msActive() ? 'Yes, for businesses in India. We are a Cloud Solution Provider indirect reseller, so you can buy Microsoft licences through us and get advice on the right plan.' : 'We are joining the Microsoft AI Cloud Partner Program as a Cloud Solution Provider indirect reseller. Until that enrolment is complete we advise on plans and help you buy through your current provider or directly from Microsoft, and we will tell you when direct billing through WhiteGuava is available.' },
       { q: 'Which Microsoft 365 plan do we need?', a: 'It depends on your security requirements and the apps people use. Many companies mix plans by role. Our licence assessment recommends the right plan for each group based on real usage.' },
       { q: 'What is the AWS or Azure Marketplace?', a: 'Online catalogues of third-party software that runs on, or integrates with, AWS and Azure. Buying through them can simplify procurement and billing, and eligible purchases may count toward existing cloud commitments.' },
       { q: 'Can you reduce our current licence costs?', a: 'Usually, yes. Unused seats, over-specified plans and duplicate tools are common. The licence assessment shows the savings before you change anything.' },

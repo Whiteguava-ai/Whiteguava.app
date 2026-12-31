@@ -12,6 +12,8 @@ const TOOL_GUIDES: Record<string, string[]> = {
   'dkim-checker': ['google-workspace-to-microsoft-365-migration', 'microsoft-365-vs-google-workspace'],
   'email-header-analyzer': ['dpdp-act-compliance-checklist', 'google-workspace-to-microsoft-365-migration'],
   'subnet-calculator': ['cloud-migration-strategy', 'azure-vs-aws'],
+  'software-cost-calculator': ['pay-once-vs-subscription-software', 'whatsapp-automation-cost-india'],
+  'microsoft-365-health-check': ['microsoft-365-backup', 'microsoft-365-price-increase-2026', 'what-is-a-microsoft-csp-partner'],
   'uptime-calculator': ['azure-vs-aws', 'cloud-migration-strategy'],
 };
 

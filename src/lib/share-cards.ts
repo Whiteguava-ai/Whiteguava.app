@@ -1,5 +1,7 @@
 import { INDUSTRY_LOOK, SERVICE_LOOK, type ShapeName } from '@/components/thread/cue';
 import { FOCUS } from '@/data/focus';
+import { CASE_STUDIES } from '@/data/case-studies';
+import { PRODUCTS, productPath } from '@/data/products';
 import { GUIDES, type Guide } from '@/data/guides';
 import { INDUSTRIES } from '@/data/industries';
 import { ROLES } from '@/data/roles';
@@ -10,7 +12,7 @@ import { shareKey } from './seo';
 /** The words and ribbon form on the picture shown when a page is shared on WhatsApp, LinkedIn, X or Teams. */
 export type ShareCard = { title: string; kicker: string; shape: ShapeName };
 
-const TOPIC_SHAPE: Record<Guide['topic'], ShapeName> = { 'Microsoft 365': 'folds', 'Data and Fabric': 'wave', Cloud: 'helix', Security: 'sphere', AI: 'mind' };
+const TOPIC_SHAPE: Record<Guide['topic'], ShapeName> = { 'Microsoft 365': 'folds', 'Data and Fabric': 'wave', Cloud: 'helix', Security: 'sphere', AI: 'mind', 'Business software': 'coins' };
 
 const pages: [string, ShareCard][] = [
   ['/', { title: 'Cloud, data and AI that move business forward.', kicker: 'Bengaluru, India', shape: 'knot' }],
@@ -24,6 +26,11 @@ const pages: [string, ShareCard][] = [
   ['/global', { title: 'A cloud team in India, for companies anywhere.', kicker: 'Outside India', shape: 'sphere' }],
   ['/about', { title: 'Technology that makes business simpler.', kicker: 'About us', shape: 'infinity' }],
   ['/how-we-work', { title: 'Seven steps from first call to steady state.', kicker: 'How we work', shape: 'steps' }],
+  ['/microsoft', { title: 'Your Microsoft partner, with engineers attached.', kicker: 'Microsoft services', shape: 'folds' }],
+  ['/guava', { title: 'Business software you own.', kicker: 'Guava products', shape: 'crate' }],
+  ['/case-studies', { title: 'Our work, and where it stands.', kicker: 'Case studies', shape: 'arches' }],
+  ...CASE_STUDIES.map((c): [string, ShareCard] => [c.path, { title: c.title, kicker: c.kind, shape: c.shape }]),
+  ...PRODUCTS.map((p): [string, ShareCard] => [productPath(p.slug), { title: p.title, kicker: p.name, shape: p.shape }]),
   ['/faq', { title: 'Everything you wanted to ask.', kicker: 'Questions', shape: 'question' }],
   ['/careers', { title: 'Do the best work of your career with us.', kicker: 'Careers', shape: 'arches' }],
   ['/support', { title: 'Tell us what is wrong. We will take it from here.', kicker: 'Support', shape: 'buoy' }],

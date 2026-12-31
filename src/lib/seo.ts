@@ -78,6 +78,8 @@ export function organizationSchema() {
     image: shareImage('/'),
     description: SITE_DESCRIPTION,
     email: CONTACT_EMAILS[0],
+    telephone: LEGAL_ENTITY.phones[0].tel,
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: LEGAL_ENTITY.phones[0].tel, email: CONTACT_EMAILS[0], areaServed: 'IN' },
     foundingDate: LEGAL_ENTITY.incorporated,
     address: {
       '@type': 'PostalAddress',
@@ -153,6 +155,21 @@ export function serviceSchema(s: { name: string; description: string; path: stri
   };
 }
 
+export function productSchema(p: { name: string; description: string; path: string; category: string }) {
+  return {
+    '@type': 'SoftwareApplication',
+    '@id': `${absolute(p.path)}#software`,
+    name: p.name,
+    description: p.description,
+    url: absolute(p.path),
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: p.category,
+    operatingSystem: 'Web',
+    image: shareImage(p.path),
+    publisher: { '@id': ORG_ID },
+  };
+}
+
 export function itemListSchema(name: string, items: { name: string; path: string }[]) {
   return {
     '@type': 'ItemList',
@@ -181,6 +198,24 @@ export function articleSchema(p: {
     inLanguage: 'en-IN',
     keywords: p.tags.join(', '),
     image: shareImage(p.path),
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+  };
+}
+
+export function caseStudySchema(p: { title: string; description: string; path: string; publishedAt: string; about?: { name: string; url: string } }) {
+  return {
+    '@type': 'Article',
+    '@id': `${absolute(p.path)}#article`,
+    headline: p.title,
+    description: p.description,
+    url: absolute(p.path),
+    mainEntityOfPage: absolute(p.path),
+    datePublished: p.publishedAt,
+    dateModified: p.publishedAt,
+    inLanguage: 'en-IN',
+    image: shareImage(p.path),
+    ...(p.about ? { about: { '@type': 'Organization', ...p.about } } : {}),
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
   };

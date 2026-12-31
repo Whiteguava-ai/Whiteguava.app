@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Sheet from '@/components/thread/Sheet';
 import PageHero from '@/components/sections/PageHero';
 import CtaBand from '@/components/sections/CtaBand';
+import { FocusLinks } from '@/components/sections/FocusPage';
 import Platforms from '@/components/sections/Platforms';
 import WhyUs from '@/components/home/WhyUs';
 import Reveal from '@/components/motion/Reveal';
@@ -13,7 +14,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'About WhiteGuava: Cloud, Data and AI Company in Bengaluru',
   absoluteTitle: true,
-  description: 'WhiteGuava is a Bengaluru-based cloud, data and AI services company helping Indian businesses modernise on Microsoft and AWS with one accountable team.',
+  description: 'WhiteGuava AI Labs LLP is a cloud, data and AI company in Bengaluru. See what we do, our registration number, office address, phone and Microsoft status.',
   path: '/about',
 });
 
@@ -23,7 +24,10 @@ export default function AboutPage() {
     { k: 'Founded', v: '2026, Bengaluru' },
     { k: 'Legal entity', v: LEGAL_ENTITY.name },
     { k: 'LLPIN', v: LEGAL_ENTITY.llpin },
+    ...(LEGAL_ENTITY.gstin ? [{ k: 'GSTIN', v: LEGAL_ENTITY.gstin }] : []),
     { k: 'Office', v: `${a.street}, ${a.locality}, ${a.region} ${a.postalCode}, ${a.country}` },
+    { k: 'Phone', v: LEGAL_ENTITY.phones[0].display },
+    { k: 'What we do', v: 'Microsoft 365, cloud, data, security, AI and WhatsApp automation, custom ERP and CRM' },
     { k: 'Microsoft', v: microsoftPartnerLine() },
   ];
   return (
@@ -53,6 +57,11 @@ export default function AboutPage() {
             ))}
           </dl>
         </div>
+      </section>
+      <section className="shell pb-[clamp(4rem,8vw,7rem)]" aria-labelledby="more">
+        <h2 id="more" className="t-h2">See for yourself</h2>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-2">We are a young company, registered in December 2026. We would rather show you real work than a wall of logos. Each case study says what is finished and what is still being built.</p>
+        <FocusLinks items={[{ slug: 'case-studies', name: 'Case studies', href: '/case-studies' }, { slug: 'how-we-work', name: 'How we work', href: '/how-we-work' }, { slug: 'faq', name: 'Common questions', href: '/faq' }]} />
       </section>
       <Platforms />
       </Sheet>

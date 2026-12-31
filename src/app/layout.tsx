@@ -9,6 +9,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import SmoothScroll from '@/components/motion/SmoothScroll';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import Analytics from '@/components/analytics/Analytics';
 import Assistant from '@/components/ask/Assistant';
 
 export const metadata: Metadata = {
@@ -63,6 +64,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           </div>
         </SmoothScroll>
         <Assistant />
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );

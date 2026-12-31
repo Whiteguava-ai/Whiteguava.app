@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type InputHTMLAttributes } from 'react';
+import { track } from '@/lib/analytics';
 import { ArrowRight, Check, Copy, Mic, PencilLine, Square } from 'lucide-react';
 import { askState } from '@/components/ask/store';
 import { topicOf } from '@/components/ask/topics';
@@ -227,6 +228,7 @@ export default function Brief({ kind }: { kind: BriefKind }) {
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      track(kind === 'support' ? 'support_request' : 'generate_lead', { service: area.name });
       go('done');
     } catch (err) {
       setError(err instanceof TypeError ? `We could not reach our server. Please try again, or write to ${CONTACT_EMAILS[0]}.` : (err as Error).message);
@@ -253,7 +255,7 @@ export default function Brief({ kind }: { kind: BriefKind }) {
   const quiet = 'inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-line-2 underline-offset-[6px] transition-colors hover:text-red hover:decoration-red';
 
   return (
-    <section ref={root} {...spec} data-step={step} aria-label={kind === 'support' ? 'Support request' : 'Plan your project'} className={cn('relative overflow-x-clip', step === 'done' && 'on-red')}>
+    <section ref={root} {...spec} data-clarity-mask="true" data-step={step} aria-label={kind === 'support' ? 'Support request' : 'Plan your project'} className={cn('relative overflow-x-clip', step === 'done' && 'on-red')}>
       <div className="shell grid min-h-svh content-start gap-x-12 pb-16 pt-24 lg:grid-cols-[1.35fr_1fr] lg:pb-20 lg:pt-32">
         <Slot className={cn('mx-auto w-full max-w-[22rem] lg:sticky lg:top-[16svh] lg:order-2 lg:h-[68svh] lg:max-w-none', step === 'say' || step === 'think' ? 'h-[24svh]' : step === 'done' ? 'h-[34svh]' : 'h-[16svh]')} />
 

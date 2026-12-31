@@ -4,7 +4,7 @@ export type Guide = {
   title: string;
   metaTitle: string;
   metaDescription: string;
-  topic: 'Microsoft 365' | 'Data and Fabric' | 'Cloud' | 'Security' | 'AI';
+  topic: 'Microsoft 365' | 'Data and Fabric' | 'Cloud' | 'Security' | 'AI' | 'Business software';
   tags: string[];
   published: string;
   updated: string;

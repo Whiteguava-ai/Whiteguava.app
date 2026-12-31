@@ -49,7 +49,7 @@ export default async function ToolPage({ params }: PageProps<'/tools/[slug]'>) {
                 </ul>
               </div>
             )}
-            <p className="mt-10 text-fg-2">Made by the WhiteGuava team. Updated <time dateTime={TOOLS_UPDATED}>{guideDate(TOOLS_UPDATED)}</time>.</p>
+            <p className="mt-10 text-fg-2">Made by the WhiteGuava team. Updated <time dateTime={t.updated ?? TOOLS_UPDATED}>{guideDate(t.updated ?? TOOLS_UPDATED)}</time>.</p>
           </div>
           <aside className="lg:w-72">
             <div className="rounded-[2rem] bg-bg-2 p-7 lg:sticky lg:top-32">

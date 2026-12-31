@@ -18,11 +18,92 @@ export type Tool = {
   related: string[];
   help: { title: string; href: string; name: string };
   sources?: { name: string; url: string }[];
+  /** When it changed later than TOOLS_UPDATED. */
+  updated?: string;
 };
 
 export const TOOLS_UPDATED = '2026-12-25';
 
 export const TOOLS: Tool[] = [
+  {
+    slug: 'microsoft-365-health-check',
+    name: 'Microsoft 365 Health Check',
+    accent: 'Health Check',
+    menu: 'Microsoft 365 health check',
+    note: 'Twelve questions, one list',
+    metaTitle: 'Microsoft 365 Health Check: Free Security and Licence Test',
+    metaDescription: 'Free Microsoft 365 health check. Answer 12 questions on sign-in, sharing, devices, backup and licences, and get a score with a list of what to fix first.',
+    lead: 'Answer twelve questions. Get a score and a list of what to fix first. Nothing is saved or sent.',
+    shape: 'sphere',
+    word: 'check',
+    tags: ['12 questions', 'Nothing is saved', 'No sign-up'],
+    updated: '2026-12-31',
+    body: `
+## How is the score calculated?
+Each question has a weight. Sign-in, former employees and administrator accounts count most, because they are behind the worst surprises. Your score is the weight of your "yes" answers out of the total.
+
+"Not sure" counts the same as "no". If nobody knows, nobody has checked.
+
+## What does the score mean?
+| Score | Meaning |
+| 85 to 100 | The basics are in place. Check again in three months |
+| 60 to 84 | A few gaps. Fix the red items this week |
+| Below 60 | Start with sign-in and former employees today |
+
+The score is our own simple guide. It is not Microsoft Secure Score, which reads your real settings. You can find that one in the Microsoft Defender portal.
+
+## The three things to do first
+1. **Multi-factor sign-in for everyone.** A stolen password alone is then not enough.
+2. **Block former employees.** Look at the user list next to the salary list.
+3. **Reduce global administrators.** Microsoft recommends fewer than five.
+`,
+    faqs: [
+      { q: 'What is a Microsoft 365 health check?', a: 'A review of the settings that matter most: sign-in, administrators, sharing, devices, email protection, backup and licences. It shows risks and money spent on things nobody uses.' },
+      { q: 'Do you see my answers?', a: 'No. The answers stay in your browser and disappear when you close the page.' },
+      { q: 'Is this the same as Microsoft Secure Score?', a: 'No. Secure Score reads the real settings of your tenant. This check asks you simple questions, and it also covers licences, backup and renewals.' },
+      { q: 'How often should we do it?', a: 'Every three months, and after large changes such as many new employees or a new IT provider.' },
+    ],
+    related: ['microsoft-365-license-calculator', 'dmarc-checker', 'microsoft-tenant-id-lookup'],
+    help: { title: 'Want somebody to fix the list?', href: '/services/microsoft-365-managed-services', name: 'Microsoft 365 managed services' },
+  },
+  {
+    slug: 'software-cost-calculator',
+    name: 'Software Cost Calculator',
+    accent: 'Cost Calculator',
+    menu: 'Pay once or monthly?',
+    note: 'Subscription against one-time cost',
+    metaTitle: 'Software Cost Calculator: One-Time Payment vs Subscription',
+    metaDescription: 'Compare subscription software with a one-time payment. Add users, monthly fee, setup, server and support to see the 1, 3 and 5 year cost. Free, no sign-up.',
+    lead: 'Type in what a subscription costs you today. See when paying once becomes cheaper, or if it never does.',
+    shape: 'coins',
+    word: 'cost',
+    tags: ['1, 3 and 5 years', 'In rupees', 'No sign-up'],
+    updated: '2026-12-31',
+    body: `
+## How the calculator works
+**Subscription** = people x monthly fee x months.
+
+**Paying once** = setup + server cost for every month + support for every year.
+
+Paying once becomes cheaper after this many months: setup divided by the difference between the two monthly costs.
+
+## What people forget to count
+- **People who only look.** Managers, drivers and shop staff often need a paid seat just to see one screen.
+- **Price rises.** A subscription can become more expensive at renewal. This calculator keeps the fee the same, so the real difference may be larger.
+- **Support for software you own.** Somebody must install updates and check backups. Do not leave this box at zero.
+- **Moving.** Cleaning and moving data costs time with both choices.
+
+## How to read the result
+If paying once needs more than three years to become cheaper, a subscription is usually the safer choice. Your needs may change before then.
+`,
+    faqs: [
+      { q: 'How do I compare a subscription with a one-time payment?', a: 'Add everything you will pay over the same period, usually three years. For paid-once software include setup, server, support and changes, not only the first price.' },
+      { q: 'When is a one-time payment cheaper?', a: 'When many people use the software for a long time. For example, 20 people at ₹1,400 a month cost ₹28,000 a month, so a setup of ₹3,00,000 with ₹8,000 a month in running costs pays back in 15 months.' },
+      { q: 'Are the numbers in the calculator your prices?', a: 'No. They are example numbers so that you can see how it works. We give a quotation after we understand what you need.' },
+    ],
+    related: ['microsoft-365-license-calculator', 'uptime-calculator', 'email-signature-generator'],
+    help: { title: 'Want software you own?', href: '/guava', name: 'See Guava products' },
+  },
   {
     slug: 'microsoft-365-license-calculator',
     name: 'Microsoft 365 License Calculator',

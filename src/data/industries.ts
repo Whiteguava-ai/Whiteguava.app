@@ -34,7 +34,7 @@ export const INDUSTRIES: Industry[] = [
     solutions: [
       { title: 'Production and supply analytics', body: 'A Fabric lakehouse and Power BI dashboards for OEE, output, scrap, stock and supplier performance.', href: '/services/data-ai' },
       { title: 'Material shortage prediction', body: 'Forecasts and reorder recommendations from Inventory Intelligence, aware of BOMs and supplier lead times.', href: '/inventory-ai' },
-      { title: 'Document AI agents', body: 'Agents that read invoices, POs and certificates, validate them and post to your ERP for approval.', href: '/ai-agents' },
+      { title: 'Document AI agents', body: 'Agents that read invoices, POs and certificates, validate them and post to your ERP for approval.', href: '/services/document-ai' },
       { title: 'Secure, modern plant IT', body: 'Cloud migration for plant servers, managed devices and identity controls that keep production safe.', href: '/services/security' },
     ],
     faqs: [
@@ -63,7 +63,7 @@ export const INDUSTRIES: Industry[] = [
     solutions: [
       { title: 'SKU and store-level forecasting', body: 'Demand forecasts and transfer suggestions that balance stock across stores and warehouses.', href: '/inventory-ai' },
       { title: 'Omnichannel analytics', body: 'One Power BI view of sales, margin, returns and customers across every channel.', href: '/services/data-ai' },
-      { title: 'Customer service agents', body: 'AI agents that answer order, return and product questions on chat and WhatsApp, and hand over to people.', href: '/ai-agents' },
+      { title: 'Customer service agents', body: 'AI agents that answer order, return and product questions on chat and WhatsApp, and hand over to people.', href: '/services/ai-chatbot-development' },
       { title: 'Scalable commerce cloud', body: 'Azure or AWS infrastructure that handles sale-day traffic without paying for peak capacity all year.', href: '/services/cloud-infrastructure' },
     ],
     faqs: [
@@ -92,7 +92,7 @@ export const INDUSTRIES: Industry[] = [
     solutions: [
       { title: 'Data protection and compliance', body: 'Purview labels, DLP and access controls aligned with the DPDP Act and healthcare obligations.', href: '/services/security' },
       { title: 'Supply and pharmacy forecasting', body: 'Consumption forecasts, expiry alerts and transfers across pharmacies and facilities.', href: '/inventory-ai' },
-      { title: 'Document and claims automation', body: 'AI agents that extract and validate claims and clinical documents for staff review.', href: '/ai-agents' },
+      { title: 'Document and claims automation', body: 'AI agents that extract and validate claims and clinical documents for staff review.', href: '/services/document-ai' },
       { title: 'Operational dashboards', body: 'Power BI views of occupancy, turnaround times and revenue across locations.', href: '/services/data-ai' },
     ],
     faqs: [
@@ -120,7 +120,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     solutions: [
       { title: 'Secure, governed workplace', body: 'Microsoft 365 with conditional access, DLP, retention and audit trails that stand up to scrutiny.', href: '/services/security' },
-      { title: 'KYC and claims automation', body: 'Document AI agents that extract, validate and route KYC, loan and claims documents.', href: '/ai-agents' },
+      { title: 'KYC and claims automation', body: 'Document AI agents that extract, validate and route KYC, loan and claims documents.', href: '/services/document-ai' },
       { title: 'Call quality and compliance agents', body: 'AI review of every recorded call for sentiment, script adherence and compliance flags.', href: '/ai-agents' },
       { title: 'Risk and portfolio analytics', body: 'A governed data platform and dashboards for collections, portfolio health and growth.', href: '/services/data-ai' },
     ],

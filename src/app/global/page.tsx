@@ -38,6 +38,7 @@ const FAQS = [
   { q: 'Can you sell us Microsoft licenses at Indian prices?', a: 'No. Microsoft allows a reseller to sell only to customers in its own region, and India is a region of its own. Buy your licenses at home, from Microsoft or a local reseller. We can review what you have, find what you do not need, and do the technical work.' },
   { q: 'Do you have an office in our country?', a: 'No. Our team is in Bengaluru, India, and work for companies abroad is done remotely. We would rather say that clearly than list an address we do not have.' },
   { q: 'How do you get access to our systems?', a: 'You create named accounts for our engineers in your own tenant, give them only the rights the job needs, and can remove them at any time. Your data stays in your environment.' },
+  { q: 'Do you offer IT outsourcing or staff augmentation from India?', a: 'IT outsourcing, yes: we take over an agreed job, such as Microsoft 365 administration or reports, for a fixed or monthly price. IT staff augmentation, where our engineer joins your team for agreed hours, is possible on a small scale. We are a small team in Bangalore and do not supply large groups of people.' },
   { q: 'What does it cost?', a: 'It depends on the work, so we agree a scope and a fixed or monthly price before we start. The first conversation is free.' },
 ];
 

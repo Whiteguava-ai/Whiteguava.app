@@ -4,12 +4,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Bot, Boxes, Calculator, Fingerprint, LayoutGrid, MailSearch, Network, PenLine, ShieldAlert, Timer, ChevronDown, Factory, HeartPulse, Landmark, ShieldCheck, Headset, ShoppingBag, ShoppingCart, type LucideIcon } from 'lucide-react';
+import { BadgeCheck, Bot, ClipboardCheck, Boxes, Calculator, Fingerprint, LayoutGrid, MailSearch, Network, PenLine, ShieldAlert, Timer, ChevronDown, Factory, HeartPulse, Landmark, ShieldCheck, Headset, ShoppingBag, ShoppingCart, type LucideIcon } from 'lucide-react';
 import { NAV } from '@/lib/site';
 import { cn } from '@/lib/cn';
 import Logo from '@/components/ui/Logo';
 
 const MARKS: Record<string, string | LucideIcon> = {
+  '/microsoft': BadgeCheck,
+  '/tools/microsoft-365-health-check': ClipboardCheck,
   '/services/workplace-productivity': 'microsoft',
   '/services/cloud-infrastructure': 'azure',
   '/services/data-ai': 'powerbi',

@@ -1,5 +1,6 @@
 'use client';
 
+import { track } from '@/lib/analytics';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { ArrowRight, Check, FileText, Upload } from 'lucide-react';
@@ -56,6 +57,7 @@ export default function Apply({ role }: { role: Pick<Role, 'slug' | 'title' | 's
       const res = await fetch('/api/apply', { method: 'POST', body });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      track('job_application', { role: role.slug });
       setState('done');
       requestAnimationFrame(() => root.current?.scrollIntoView({ behavior: 'instant' }));
     } catch (err) {
@@ -66,7 +68,7 @@ export default function Apply({ role }: { role: Pick<Role, 'slug' | 'title' | 's
 
   if (state === 'done')
     return (
-      <section ref={root} id="apply" {...cue('flow', { flood: true, at: { x: 0.62, y: 0.08, size: 1.2 }, atNarrow: { x: 0.35, y: 0.74, size: 0.34 }, rot: [0, 0, 0.62] })} className="on-red relative">
+      <section ref={root} id="apply" data-clarity-mask="true" {...cue('flow', { flood: true, at: { x: 0.62, y: 0.08, size: 1.2 }, atNarrow: { x: 0.35, y: 0.74, size: 0.34 }, rot: [0, 0, 0.62] })} className="on-red relative">
         <div className="shell flex min-h-svh flex-col justify-end pb-24 lg:pb-20" role="status">
           <h2 className="swap max-w-[12ch] text-[clamp(2.9rem,min(7vw,13svh),7.6rem)] font-bold leading-[0.96] tracking-[-0.052em]">Thank you, {who.name.trim().split(/\s+/)[0]}.</h2>
           <p className="mt-7 max-w-lg text-xl leading-relaxed text-white/90">Your application for {role.title} is with our team. If it looks like a match, we will write to {who.email.trim()}.</p>
@@ -76,7 +78,7 @@ export default function Apply({ role }: { role: Pick<Role, 'slug' | 'title' | 's
     );
 
   return (
-    <section ref={root} id="apply" {...cue(role.shape, { w: 'you' })} aria-labelledby="apply-t" className="relative py-[clamp(4.5rem,9vw,8rem)]">
+    <section ref={root} id="apply" data-clarity-mask="true" {...cue(role.shape, { w: 'you' })} aria-labelledby="apply-t" className="relative py-[clamp(4.5rem,9vw,8rem)]">
       <div className="shell grid gap-x-12 lg:grid-cols-[1.4fr_1fr]">
         <Slot className="mx-auto h-[22svh] w-full max-w-[22rem] lg:sticky lg:top-[18svh] lg:order-2 lg:h-[62svh] lg:max-w-none" />
         <form onSubmit={send} noValidate>

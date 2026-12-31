@@ -1,4 +1,8 @@
 import type { ShapeName } from '@/components/thread/cue';
+import { microsoftPartnerAnswer } from '@/lib/site';
+import { AGENT_FOCUS, DEEP, type Deep } from './focus-deep';
+import { MARKET_FOCUS } from './focus-market';
+import { MICROSOFT_FOCUS, SHORT_ANSWERS } from './focus-microsoft';
 
 /** One page per service people search for by name. Each belongs to a main service line. */
 export type Focus = {
@@ -12,15 +16,25 @@ export type Focus = {
   lead: string;
   shape: ShapeName;
   word: string;
+  /** Direct answer shown first, written to be quotable on its own. */
+  answer?: string;
   covers: { title: string; body: string }[];
+  table?: { title: string; head: string[]; rows: string[][] };
   /** The honest advice a buyer needs before they call anyone. */
   advice: { title: string; body: string[]; points: string[] };
   steps: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
   related: string[];
+  /** Guides to show. Left out, the page shows its own and its parent service guides. */
+  guides?: string[];
+  /** Part of the Microsoft pages, so it links back to /microsoft. */
+  microsoft?: boolean;
+  deep?: Deep;
+  /** Our own product for the same job, linked beside the related services. */
+  product?: string;
 };
 
-export const FOCUS: Focus[] = [
+const EARLIER: Focus[] = [
   {
     slug: 'cloud-migration-services', parent: 'cloud-infrastructure', name: 'Cloud migration', shape: 'steps', word: 'move',
     title: 'Cloud migration services without the lost weekend.', accent: 'without the lost weekend.',
@@ -82,7 +96,7 @@ export const FOCUS: Focus[] = [
       { q: 'What does an Azure consultant do?', a: 'An Azure consultant plans how your systems should run on Microsoft Azure, sets up networks, identity and security, moves workloads, and keeps cost and performance under control.' },
       { q: 'Do you offer Azure managed services?', a: 'Yes. We can monitor, patch, back up and support your Azure environment for a fixed monthly fee based on its size.' },
       { q: 'Can you take over an Azure setup that somebody else built?', a: 'Yes. We begin with a review, document what exists, fix urgent gaps and then take over support.' },
-      { q: 'Are you a Microsoft Partner?', a: 'We are joining the Microsoft AI Cloud Partner Program as a Cloud Solution Provider indirect reseller. Enrolment is not complete yet, and we will say so here when it is.' },
+      { q: 'Are you a Microsoft Partner?', a: microsoftPartnerAnswer() },
     ],
     related: ['cloud-migration-services', 'devops-consulting-services', 'ai-development-services'],
   },
@@ -216,9 +230,9 @@ export const FOCUS: Focus[] = [
   },
   {
     slug: 'ai-development-services', parent: 'data-ai', name: 'AI development', shape: 'mind', word: 'build',
-    title: 'AI development company for work that must be right.', accent: 'that must be right.',
-    metaTitle: 'AI Development Company in Bangalore, India | WhiteGuava',
-    metaDescription: 'AI development company in Bangalore. We build AI agents, generative AI apps, document search and machine learning on Azure and AWS for businesses.',
+    title: 'AI development company in India, for work that must be right.', accent: 'for work that must be right.',
+    metaTitle: 'AI Development Company in India, Bangalore | WhiteGuava',
+    metaDescription: 'AI development company in India, based in Bangalore. AI agents, generative AI apps, document search and machine learning on Azure and AWS.',
     lead: 'We build AI agents, generative AI apps and machine learning that work on your real documents and show where each answer came from.',
     covers: [
       { title: 'AI agent development', body: 'Agents that read, check and act across your systems, and stop to ask a person when they are not sure.' },
@@ -245,11 +259,11 @@ export const FOCUS: Focus[] = [
       { q: 'What is the difference between an AI agent and a chatbot?', a: 'A chatbot mainly answers questions. An AI agent can also take steps, such as reading a file, updating a record or raising a request, within limits you set.' },
       { q: 'Do you have ready-made AI agents?', a: 'Yes. Our AI Agent Studio has starting points for customer service, contracts, hiring, invoices, compliance and data questions, which we adapt to your systems.' },
     ],
-    related: ['ai-chatbot-development', 'ai-consulting-services', 'data-engineering-services'],
+    related: ['ai-agent-development', 'ai-chatbot-development', 'ai-consulting-services'],
   },
   {
     slug: 'ai-chatbot-development', parent: 'data-ai', name: 'AI chatbot development', shape: 'bubble', word: 'reply',
-    title: 'AI chatbot development that customers enjoy.', accent: 'customers enjoy.',
+    title: 'AI chatbot development company in India, for bots people like.', accent: 'for bots people like.',
     metaTitle: 'AI Chatbot Development Company in India | WhiteGuava',
     metaDescription: 'AI chatbot development company in India. Chatbots for websites, WhatsApp and Microsoft Teams that answer from your content and hand over to people.',
     lead: 'Chatbots for your website, WhatsApp and Teams that answer from your own content, admit when they do not know, and pass people to a human quickly.',
@@ -277,13 +291,13 @@ export const FOCUS: Focus[] = [
       { q: 'Will the chatbot give wrong answers?', a: 'Any AI can make mistakes. We lower the risk by limiting it to approved content, testing it with real questions and making it hand over when it is unsure.' },
       { q: 'Can it connect to our CRM or order system?', a: 'Yes, if that system has an API or a database we can reach safely. The bot can then check an order or create a ticket.' },
     ],
-    related: ['ai-development-services', 'ai-consulting-services', 'sharepoint-development-services'],
+    related: ['ai-agent-development', 'whatsapp-ai', 'ai-automation'],
   },
   {
     slug: 'ai-consulting-services', parent: 'data-ai', name: 'AI consulting', shape: 'question', word: 'decide',
     title: 'AI consulting services with a straight answer.', accent: 'a straight answer.',
-    metaTitle: 'AI Consulting Services in India | WhiteGuava',
-    metaDescription: 'AI consulting services in India. Find the right AI use cases, check your data, choose tools, plan Copilot and set safe rules before you spend.',
+    metaTitle: 'AI Consulting Company in Bangalore, India | WhiteGuava',
+    metaDescription: 'AI consulting services in Bangalore, India. Find the right AI use cases, check your data, choose tools, plan Copilot and set safe rules before you spend.',
     lead: 'Which AI ideas are worth money for your company, which are not, and what to do first.',
     covers: [
       { title: 'AI use case workshop', body: 'We collect ideas from the people who do the work, then rank them by value, effort and risk.' },
@@ -375,7 +389,188 @@ export const FOCUS: Focus[] = [
     ],
     related: ['office-365-migration', 'power-bi-consulting-services', 'ai-consulting-services'],
   },
+  {
+    slug: 'ai-automation', parent: 'data-ai', name: 'AI automation', shape: 'infinity', word: 'repeat',
+    title: 'AI automation agency for work people repeat.', accent: 'work people repeat.',
+    metaTitle: 'AI Automation Agency in Bangalore, India | WhiteGuava',
+    metaDescription: 'AI automation agency in Bangalore. We automate invoices, reports, lead follow-up and approvals across the tools you already use, with people in control.',
+    lead: 'We turn copying, chasing and checking into workflows that run by themselves. AI reads the messy parts, plain rules do the rest, and a person approves what matters.',
+    covers: [
+      { title: 'Invoices and documents', body: 'Details read from invoices, forms and PDFs, checked against your rules and sent to the right person.' },
+      { title: 'Lead and sales follow-up', body: 'New enquiries sorted, added to your CRM and answered on time, so nobody waits because a message was missed.' },
+      { title: 'Reports that build themselves', body: 'Daily and weekly reports put together from live data instead of copied into Excel by hand.' },
+      { title: 'Approvals and reminders', body: 'Requests move to the right approver, with reminders and a record of who said yes.' },
+      { title: 'Systems that talk to each other', body: 'Your CRM, ERP, email and spreadsheets kept in step without typing the same thing twice.' },
+    ],
+    advice: {
+      title: 'What should you automate first?',
+      body: ['Pick the job somebody complains about every week. It happens often, the steps are known and a mistake is easy to fix.', 'Not every step needs AI. If a rule can be written in one sentence, we use the rule. It is cheaper and it never guesses.'],
+      points: ['Happens every day or every week', 'Follows steps you can write down', 'Takes information from one system to another', 'A person can check the result quickly'],
+    },
+    steps: [
+      { title: 'Watch the work', body: 'We follow one process from start to end and write down each step.' },
+      { title: 'Automate one part', body: 'A small version runs on real examples while your team checks it.' },
+      { title: 'Connect it', body: 'It joins your systems, with logs, alerts and approval steps.' },
+      { title: 'Hand it over', body: 'You get the workflow, the notes and a person to call.' },
+    ],
+    faqs: [
+      { q: 'What does an AI automation agency do?', a: 'It finds repeated work in a business and builds workflows that do it. AI handles reading, sorting and drafting, ordinary rules handle the fixed steps, and people approve the important ones.' },
+      { q: 'How much does AI automation cost in India?', a: 'It depends on the number of steps, the systems to connect and how much checking is needed. We suggest automating one process first, so you see the saving before you spend more.' },
+      { q: 'Do you use n8n, Zapier or Power Automate?', a: 'Yes, when one of them fits. We write custom code only when the process needs more control or volume than these tools can handle.' },
+      { q: 'What happens when the automation is wrong?', a: 'Each workflow keeps a log and sends an alert when a step fails. Where a mistake would be costly, a person approves the step before it goes ahead.' },
+      { q: 'Can you automate work around our current CRM or ERP?', a: 'Yes, if it has an API, an export or a database we can reach safely. You do not need to replace the system first.' },
+    ],
+    related: ['ai-agent-development', 'whatsapp-ai', 'ai-chatbot-development'],
+    guides: ['what-does-an-ai-automation-agency-do', 'ai-agents-for-business', 'dpdp-act-compliance-checklist'],
+  },
+  {
+    slug: 'whatsapp-ai', parent: 'data-ai', name: 'WhatsApp automation', shape: 'bubble', word: 'chat',
+    title: 'WhatsApp automation that knows your business.', accent: 'knows your business.',
+    metaTitle: 'WhatsApp Automation and AI Chatbots in India | WhiteGuava',
+    metaDescription: 'WhatsApp automation for Indian businesses: order updates, bookings, reminders and AI chatbots on the official WhatsApp Business Platform.',
+    lead: 'Order updates, bookings, reminders and quick answers on WhatsApp, connected to your own systems and handed to a person when needed.',
+    covers: [
+      { title: 'Orders and enquiries', body: 'Customers ask in their own words. The order reaches your system without anyone typing it again.' },
+      { title: 'Bookings and reminders', body: 'Appointments made, moved and confirmed in the chat, with a reminder before the time.' },
+      { title: 'Customer support', body: 'Common questions answered from your approved content, with the full chat passed to your team when it gets difficult.' },
+      { title: 'Payment and delivery updates', body: 'Messages sent when something changes in your order or billing system.' },
+      { title: 'Setup on the official platform', body: 'Business number, message templates and customer permission arranged the way Meta requires.' },
+    ],
+    advice: {
+      title: 'How do you avoid getting your number blocked?',
+      body: ['Use the official WhatsApp Business Platform and write only to people who agreed to hear from you. Tools that control an ordinary WhatsApp account can get the number banned.', 'Useful messages get read. Too many offers get reported, and reports lower how many messages you may send.'],
+      points: ['Ask permission before the first message', 'Use the official platform, not a phone robot', 'Make it easy to stop messages', 'Always offer a way to reach a person'],
+    },
+    steps: [
+      { title: 'Choose one conversation', body: 'Orders, bookings or support. We start with the one that takes most of your time.' },
+      { title: 'Set up the number', body: 'We help you with the Meta business account, the number and the templates.' },
+      { title: 'Connect and test', body: 'It joins your order, CRM or booking system and is tested with real questions.' },
+      { title: 'Launch and improve', body: 'We read the conversations with you and fix the gaps.' },
+    ],
+    faqs: [
+      { q: 'What is WhatsApp automation?', a: 'Software that sends, reads and answers WhatsApp messages for a business. It can confirm orders, book appointments, send reminders and answer common questions, and pass the chat to a person.' },
+      { q: 'How much does WhatsApp automation cost in India?', a: 'There are two parts. Meta charges for messages and changes its rates from time to time. The setup cost depends on what the automation does and which systems it connects to. We quote after seeing your process.' },
+      { q: 'Which businesses use WhatsApp automation?', a: 'Shops that take repeat orders, clinics and salons with appointments, estate agents and travel companies with many enquiries, and distributors whose dealers order by message. It helps most where the same questions come every day.' },
+      { q: 'Do you sell WhatsApp Business API access?', a: 'No. Access and message charges come from Meta or one of its providers. We help you set it up and build the automation on top.' },
+      { q: 'Are AI chatbots allowed on WhatsApp?', a: 'Yes, when the chatbot serves your own customers, for example with orders, bookings or support. Since January 2026 Meta does not allow general AI assistants on its business platform.' },
+      { q: 'Can it connect to our CRM or billing software?', a: 'Yes, if that software has an API or another safe way to read and write data. We check this before we quote.' },
+    ],
+    related: ['ai-automation', 'ai-chatbot-development', 'ai-development-services'],
+    guides: ['whatsapp-automation-cost-india', 'what-does-an-ai-automation-agency-do', 'dpdp-act-compliance-checklist'],
+  },
+  {
+    slug: 'custom-erp-development', parent: 'data-ai', name: 'Custom ERP development', shape: 'gears', word: 'ledger',
+    title: 'Custom ERP development around how you work.', accent: 'around how you work.',
+    metaTitle: 'Custom ERP Development Company in India | WhiteGuava',
+    metaDescription: 'Custom ERP development and implementation in Bangalore: stock, buying, sales, production and accounts around your process, on your own cloud.',
+    lead: 'We start from a proven ERP, change the parts that make your business different and leave the rest alone. It runs on your own cloud and you keep the code.',
+    covers: [
+      { title: 'Stock and warehouses', body: 'Items, batches, transfers and reorder levels, so the number on the screen matches the shelf.' },
+      { title: 'Buying and selling', body: 'Quotations, orders, deliveries and bills in one chain, with approvals where you want them.' },
+      { title: 'Production', body: 'Bills of material, work orders and job cards for factories and workshops.' },
+      { title: 'Accounts and GST', body: 'Ledgers, invoices and tax templates that your accountant checks before the first real entry.' },
+      { title: 'Connections and AI', body: 'WhatsApp orders, supplier invoices, attendance machines and online stores joined to the same records.' },
+    ],
+    advice: {
+      title: 'Should you build an ERP from zero?',
+      body: ['Almost never. Ledgers, stock and tax are solved problems, and writing them again is slow and risky. Start from an ERP that already works and pay only for what is special about you.', 'If you have fewer than ten people and one location, a good accounting package may be enough. We will say so.'],
+      points: ['You type the same order in two places', 'Stock never matches the count', 'Reports wait for one person and one Excel file', 'Fees for each user stop you from adding staff'],
+    },
+    steps: [
+      { title: 'Follow one order', body: 'We trace a real order from enquiry to payment and mark where it slows down.' },
+      { title: 'Set up the core', body: 'Items, customers, suppliers and opening balances go in and you test with your own data.' },
+      { title: 'Add what is yours', body: 'Your forms, approvals, prints and connections are built and checked.' },
+      { title: 'Switch over', body: 'Old and new run side by side until the numbers agree, then the old one stops.' },
+    ],
+    faqs: [
+      { q: 'How much does custom ERP development cost in India?', a: 'It depends on the modules, the data to move and how much must be changed. We follow one real process first and then give a fixed quotation for the first stage.' },
+      { q: 'Which ERP do you start from?', a: 'Usually Guava ERP, which is set up from an open-source base. It covers accounts, stock, buying, selling, production and projects. If you already use another ERP, we can build around it instead.' },
+      { q: 'Can you implement or repair an ERP we already have?', a: 'Often, yes. We look at the system, the data and the parts people avoid, then tell you what to fix, what to connect and what to leave.' },
+      { q: 'What makes an ERP project expensive?', a: 'Changes, untidy data and slow decisions. The number of users matters less. We agree on a short list of changes first and move the rest to a later stage.' },
+      { q: 'Do we own the ERP?', a: 'It runs in your own cloud account with your own database, and you get the source code. The open-source parts keep their own licence, which lets you use and change them.' },
+      { q: 'Can you move our data from Tally or Excel?', a: 'Yes, if it can be exported. We move a sample first, compare the totals with you and then move the rest.' },
+      { q: 'How long does it take?', a: 'That depends on the number of modules and how clean the data is. We put one part into daily use first, because a small ERP that people use beats a big one that they avoid.' },
+    ],
+    related: ['crm-development', 'ai-automation', 'power-bi-consulting-services'],
+    guides: ['pay-once-vs-subscription-software', 'dpdp-act-compliance-checklist'],
+    product: 'erp',
+  },
+  {
+    slug: 'crm-development', parent: 'data-ai', name: 'CRM development', shape: 'bow', word: 'sell',
+    title: 'CRM development your sales team will use.', accent: 'will use.',
+    metaTitle: 'Custom CRM Development Company in India | WhiteGuava',
+    metaDescription: 'Custom CRM development in Bangalore: leads, follow-ups, quotations and WhatsApp in one place, on your own cloud, with no fee for each user.',
+    lead: 'A CRM with your stages, your fields and your follow-up rules. Leads arrive by themselves, and nobody fills in a form twice.',
+    covers: [
+      { title: 'Leads from every place', body: 'Website forms, calls, email and WhatsApp land in one list, with an owner for each.' },
+      { title: 'Follow-ups that happen', body: 'Tasks and reminders set by your rules, so a warm enquiry does not go cold in someone’s notebook.' },
+      { title: 'Quotations and approvals', body: 'Quotes made from your price list, with discounts sent to a manager when they pass your limit.' },
+      { title: 'Portals for customers and dealers', body: 'A sign-in where people outside your company can book, order or check status without calling.' },
+      { title: 'Reports for the Monday meeting', body: 'Enquiries, open deals and lost reasons taken from the work itself.' },
+    ],
+    advice: {
+      title: 'Custom CRM or a ready one?',
+      body: ['If your sales process is ordinary and the team is small, buy a ready CRM and start this week. It is cheaper.', 'Custom work pays when your process is unusual, when dealers or customers need their own access, or when the fee for each user grows faster than your sales.'],
+      points: ['You sell in stages a ready CRM cannot show', 'Leads come from WhatsApp and get lost', 'Outside people need a sign-in', 'You pay for users who only look at reports'],
+    },
+    steps: [
+      { title: 'Listen to sales', body: 'We sit with the people who sell and note what they really do between enquiry and order.' },
+      { title: 'Set up the pipeline', body: 'Your stages, fields and rules go live with a few people first.' },
+      { title: 'Connect it', body: 'Website, email, WhatsApp and billing are joined, and old contacts are cleaned and moved.' },
+      { title: 'Train and adjust', body: 'We watch the first weeks of use and remove what nobody needs.' },
+    ],
+    faqs: [
+      { q: 'How much does custom CRM development cost in India?', a: 'It depends on the number of stages, connections and outside users, and on the data to move. After one call and a look at your process we give a fixed quotation.' },
+      { q: 'Have you built a CRM for a client?', a: 'We are building a CRM and an exhibitor portal for HOSPEX, a healthcare expo. The case study on this site shows what it covers.' },
+      { q: 'Do you build from zero?', a: 'Only when it makes sense. Many projects start from Guava CRM, which has an open-source base, and we change what is different about your sales.' },
+      { q: 'Can the CRM work with WhatsApp?', a: 'Yes, through the official WhatsApp Business Platform. Meta charges for some messages, and customers must agree before you send them offers.' },
+      { q: 'Can you improve the CRM we already have?', a: 'Often, yes. If it has an API we can connect it, add AI summaries or fix the reports without replacing it.' },
+    ],
+    related: ['custom-erp-development', 'whatsapp-ai', 'ai-automation'],
+    guides: ['pay-once-vs-subscription-software', 'whatsapp-automation-cost-india', 'dpdp-act-compliance-checklist'],
+    product: 'crm',
+  },
+  {
+    slug: 'microsoft-365-partner', parent: 'cloud-marketplace', name: 'Microsoft 365 partner', shape: 'crate', word: 'licence',
+    title: 'Your Microsoft 365 partner in Bangalore.', accent: 'in Bangalore.',
+    metaTitle: 'Microsoft 365 Partner in Bangalore, India | WhiteGuava',
+    metaDescription: 'Microsoft 365 partner in Bangalore. Buy, change and manage Microsoft 365, Copilot and Azure licences with help choosing plans, moving and support.',
+    lead: 'We supply Microsoft 365, Copilot and Azure licences, help you choose the right plan for each person, and set them up properly.',
+    covers: [
+      { title: 'Licence supply', body: 'Microsoft 365 Business and Enterprise plans, Copilot, Power BI, Azure and security add-ons through the Cloud Solution Provider programme.' },
+      { title: 'Licence review', body: 'What you pay for is compared with what people use, so unused and doubled licences can go.' },
+      { title: 'Moving to us', body: 'Subscriptions moved from another provider with your users, mail and files left where they are.' },
+      { title: 'Setup and migration', body: 'Mail, Teams, OneDrive and SharePoint set up, or moved from Google Workspace and older servers.' },
+      { title: 'Everyday care', body: 'Joiners, leavers, access, devices and questions handled by people you can call.' },
+    ],
+    advice: {
+      title: 'Buy from Microsoft or from a partner?',
+      body: ['If you need five mailboxes and know the admin centre well, buying from Microsoft directly is fine.', 'A partner helps when plans must be mixed, licences change often, or nobody inside the company looks after Microsoft 365. Ask any partner who will answer when something breaks.'],
+      points: ['People leave and their licences stay', 'Everyone has the same plan, whatever they do', 'Renewal dates come as a surprise', 'Nobody has checked the security settings'],
+    },
+    steps: [
+      { title: 'Send your licence list', body: 'An export from the admin centre is enough to begin.' },
+      { title: 'See the plan', body: 'You get a plan for each role and the reason for every change.' },
+      { title: 'Move or buy', body: 'You accept the partner link in your own admin centre and licences are added.' },
+      { title: 'Review it', body: 'We check use before each renewal, so you only keep what you need.' },
+    ],
+    faqs: [
+      { q: 'Is WhiteGuava a Microsoft Partner?', a: microsoftPartnerAnswer() },
+      { q: 'Can we move our Microsoft 365 subscription to another partner?', a: 'Usually, yes. Your present partner must approve a move in the middle of a term. If they do not, you change at the renewal date. Your users, mail and files stay in the same tenant.' },
+      { q: 'Does a partner get access to our data?', a: 'Only the access you approve. We ask for limited roles for a limited time, and you can remove them in your admin centre.' },
+      { q: 'Which Microsoft 365 plan does a small business need?', a: 'Many offices mix plans: Business Basic for light users, Business Standard for people who need the desktop apps, and Business Premium where device and security controls matter. Our price guide compares them.' },
+      { q: 'Do you work only in Bangalore?', a: 'No. We are based in Bengaluru and work with companies across India online.' },
+    ],
+    related: ['microsoft-licensing', 'microsoft-365-managed-services', 'office-365-migration'],
+    guides: ['what-is-a-microsoft-csp-partner', 'microsoft-365-business-plans-price-india', 'microsoft-365-price-increase-2026'],
+  },
 ];
 
+const MICROSOFT_EARLIER = new Set(['microsoft-365-partner', 'office-365-migration', 'azure-consulting-services', 'sharepoint-development-services', 'power-bi-consulting-services']);
+const full = (f: Focus): Focus => {
+  const deep = f.deep ?? DEEP[f.slug];
+  return { ...f, deep, answer: f.answer ?? deep?.answer ?? SHORT_ANSWERS[f.slug], faqs: [...f.faqs, ...(deep?.faqs ?? [])], guides: deep?.guides ?? f.guides, microsoft: f.microsoft ?? MICROSOFT_EARLIER.has(f.slug) };
+};
+export const FOCUS: Focus[] = [...[...EARLIER, AGENT_FOCUS, ...MARKET_FOCUS].map(full), ...MICROSOFT_FOCUS.map((f) => ({ ...f, microsoft: true }))];
 export const getFocus = (slug: string) => FOCUS.find((f) => f.slug === slug);
 export const focusFor = (service: string) => FOCUS.filter((f) => f.parent === service);

@@ -158,6 +158,7 @@ export default function Assistant() {
         aria-hidden={!open}
         inert={!open}
         data-lenis-prevent
+        data-clarity-mask="true"
         className={cn('ask-scene fixed inset-0 z-[80] flex h-dvh flex-col overflow-hidden overscroll-contain', open && 'is-open')}
       >
         <div className="shell flex shrink-0 items-center justify-between pt-5 lg:pt-7">
