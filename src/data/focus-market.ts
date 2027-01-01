@@ -356,7 +356,7 @@ export const MARKET_FOCUS: Focus[] = [
       { q: 'Business Central or Tally?', a: 'Tally suits companies that mainly need accounts and simple stock. Business Central suits companies that also need approvals, several warehouses, deeper reports and one system for buying and sales. It costs more and needs a proper setup.' },
       { q: 'Business Central or a custom ERP?', a: 'Business Central if your work is close to the standard and you like Microsoft tools. Custom if fees for each user are a problem or your process is your advantage. We offer both and compare them openly.' },
       { q: 'Does Business Central support GST?', a: 'Microsoft provides Indian tax features, including GST. Your accountant should check the setup with real examples before go-live.' },
-      { q: 'Do you have Dynamics 365 case studies?', a: 'Not public ones yet. We are a young company and say so. Ask us to set up a test company with your data, and judge the work before you commit.' },
+      { q: 'Do you have Dynamics 365 case studies?', a: 'Not from clients yet. We are a young company and say so. This site has two example plans, one for Business Central and one for Sales. You can also ask us to set up a test company with your data, and judge the work before you commit.' },
     ],
     related: ['custom-erp-development', 'crm-development', 'power-platform-consulting'],
     guides: ['what-is-a-microsoft-csp-partner', 'pay-once-vs-subscription-software', 'power-bi-pro-price-india'],

@@ -1,4 +1,5 @@
 import type { ShapeName } from '@/components/thread/cue';
+import { EXAMPLES, OWN_WORK } from './case-studies-more';
 import { HOSPEX } from './hospex';
 
 type Point = { title: string; body: string };
@@ -30,6 +31,11 @@ export type CaseStudy = {
   cta: string;
   about?: { name: string; url: string };
   published: string;
+  /** Pages that show this study: a service slug, 'microsoft' or 'industries/name'. */
+  services: readonly string[];
+  /** Not real work: a plan for a typical project. Its page and cards must say so. */
+  example?: boolean;
+  plan?: { title: string; head: string[]; rows: string[][] };
 };
 
 /**
@@ -55,7 +61,7 @@ const MESS: CaseStudy = {
     ['Field', 'Student messes, main gate and hostels'],
     ['Prepared', 'December 2026'],
     ['Size', '7 messes, 3 kinds of checkpoint'],
-    ['Status', 'Proposal with a clickable demo, pilot not started'],
+    ['Status', 'Proposal with a clickable prototype, pilot not started'],
   ],
   problems: [
     { title: 'Cards get shared', body: 'A printed card can be lent to a friend. With a long queue, nobody at the counter compares a face with a tiny print.' },
@@ -82,13 +88,25 @@ const MESS: CaseStudy = {
     { title: 'They hold the keys', body: 'The data is encrypted, and the keys sit in a vault that the university controls. Photos are never saved on the scanning phone.' },
     { title: 'No biometric data', body: 'A QR with a photo check works on any ordinary phone. Fingerprints and face scans need special devices and far more care under the DPDP Act.' },
   ],
-  today: 'This is a proposal from December 2026 with a clickable demo that runs on invented names. The pilot has not started, so there are no savings, counts or quotes to show. We suggest three weeks in one mess before anything bigger.',
+  today: 'This is a proposal from December 2026 with a clickable prototype that runs on invented names. The pilot has not started, so there are no savings, counts or quotes to show. We suggest three weeks in one mess before anything bigger.',
   faqs: [
-    { q: 'Is this system in use?', a: 'No. It is a design with a clickable demo. No pilot has started, and we do not claim results.' },
+    { q: 'Is this system in use?', a: 'No. It is a design with a clickable prototype. No pilot has started, and we do not claim results.' },
     { q: 'What happens in one scan?', a: 'The student opens the pass, the staff member scans it, and the photo, name and meal type appear with one answer: allowed, already eaten or wrong mess. Our design target is about one second.' },
     { q: 'What if a student has no phone?', a: 'The QR can be printed on the ID card. The staff screen shows the same photo and the same answer.' },
     { q: 'Could a factory canteen use the same idea?', a: 'Yes. One meal for each person in each shift is the same rule, and the caterer\'s bill then follows the scans.' },
   ],
+  plan: {
+    title: 'The pilot we suggest',
+    head: ['When', 'What happens', 'What the university learns'],
+    rows: [
+      ['Before', 'Written approval, privacy review and a student list for one mess', 'Who owns the data and who answers questions'],
+      ['Week 1', 'Scan and photo check beside the present cards', 'Time for each scan in a real queue'],
+      ['Week 2', 'QR first, cards as reserve', 'Students without a phone, wrong photos, weak network'],
+      ['Week 3', 'Counts compared with the caterer’s bill', 'The difference between plates and students'],
+      ['After', 'A written decision: stop, change or continue', 'Real numbers instead of our estimates'],
+    ],
+  },
+  services: ['custom-software-development', 'azure-consulting-services'],
   cta: "Let's talk about your campus.",
   published: '2026-12-28',
 };
@@ -145,6 +163,7 @@ const KITE: CaseStudy = {
     { q: 'Does Kite ask for my LinkedIn password?', a: 'No. You connect through LinkedIn\'s own sign-in page, and you can remove the access there.' },
     { q: 'Can you build a tool like this for our company?', a: 'Yes. The same parts, reading your material, writing with rules, designing in your brand and publishing on a plan, can serve proposals, reports or product pages.' },
   ],
+  services: ['generative-ai-development', 'ai-development-services', 'ai-automation'],
   cta: "Let's talk about your posts.",
   published: '2026-12-28',
 };
@@ -164,10 +183,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     choicesTitle: 'Choices we would make again.',
     choicesAccent: 'make again.',
     cta: "Let's talk about your portal.",
+    services: ['custom-software-development', 'crm-development', 'custom-erp-development', 'industries/healthcare', 'data-ai'],
     about: { name: 'HOSPEX', url: 'https://hospex.in' },
   },
+  ...OWN_WORK,
   KITE,
   MESS,
+  ...EXAMPLES,
 ];
+
+export const caseStatus = (c: CaseStudy) => c.facts.find(([k]) => k === 'Status')![1];
+/** Real work first, examples after it. */
+export const casesFor = (page: string) => CASE_STUDIES.filter((c) => c.services.includes(page));
 
 export const getCaseStudy = (slug: string) => CASE_STUDIES.find((c) => c.path === `/case-studies/${slug}`);

@@ -46,7 +46,7 @@ export function buildKnowledgeBase(): string {
     [`PLATFORM: Inventory Intelligence (${SITE_URL}/inventory-ai). AI inventory forecasting on Microsoft Azure and Microsoft Fabric for retail, manufacturing and healthcare.`, ...INVENTORY.pillars.map((p) => `- ${p.title}: ${p.body}`)].join('\n'),
   );
   parts.push(`CLIENT WORK, the only client that may be named: HOSPEX (${SITE_URL}${HOSPEX.path}). ${HOSPEX.short} ${HOSPEX.today}`);
-  parts.push(CASE_STUDIES.filter((c) => c.path !== HOSPEX.path).map((c) => `CASE STUDY, ${c.kind}, not a client: ${c.name} (${SITE_URL}${c.path}). ${c.short} ${c.today}`).join('\n'));
+  parts.push(CASE_STUDIES.filter((c) => c.path !== HOSPEX.path).map((c) => `${c.example ? 'EXAMPLE PLAN, never present it as past work or a client' : `CASE STUDY, ${c.kind}, not a client`}: ${c.name} (${SITE_URL}${c.path}). ${c.short} ${c.today}`).join('\n'));
   parts.push(`GUAVA PRODUCTS (${SITE_URL}/guava), our own software. Always give the state, and never promise a date or price:\n${PRODUCTS.map((p) => `- ${p.name}, ${p.short} (${SITE_URL}${productPath(p.slug)}). State: ${p.status}. ${p.lead}`).join('\n')}`);
   parts.push(`HOW WE WORK (${SITE_URL}/how-we-work): ${PROCESS.map((p, i) => `${i + 1}. ${p.title}: ${p.body}`).join(' ')}`);
   parts.push(GUIDES.map((g) => `GUIDE: ${g.title} (${SITE_URL}/blog/${g.slug}): ${g.answer}`).join('\n'));

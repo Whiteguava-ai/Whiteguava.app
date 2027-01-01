@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Check } from 'lucide-react';
 import { guidesFor } from '@/data/guides';
+import CaseStrip from '@/components/sections/CaseStrip';
 import GuideStrip from '@/components/guides/GuideStrip';
 import { FOCUS, focusFor, getFocus } from '@/data/focus';
 import FocusPage, { FocusLinks } from '@/components/sections/FocusPage';
@@ -113,6 +114,7 @@ export default async function ServicePage({ params }: PageProps<'/services/[slug
         </nav>
       )}
       <Faq faqs={s.faqs} />
+      <CaseStrip page={s.slug} />
       <div className="-mt-16"><GuideStrip guides={guidesFor(`/services/${s.slug}`)} title="Guides and prices" /></div>
 
       <nav aria-label="More services" className="shell pb-[clamp(4rem,7vw,7rem)]">

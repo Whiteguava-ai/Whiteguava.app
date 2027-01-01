@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CtaBand from '@/components/sections/CtaBand';
 import Faq from '@/components/sections/Faq';
+import PlainTable from '@/components/sections/PlainTable';
 import PageHero from '@/components/sections/PageHero';
 import JsonLd from '@/components/seo/JsonLd';
 import Sheet from '@/components/thread/Sheet';
@@ -9,6 +10,8 @@ import Statement from '@/components/thread/Statement';
 import ThreadList from '@/components/thread/ThreadList';
 import Button from '@/components/ui/Button';
 import { CASE_STUDIES, getCaseStudy } from '@/data/case-studies';
+import { getFocus, type Focus } from '@/data/focus';
+import { FocusLinks } from '@/components/sections/FocusPage';
 import { caseStudySchema, graph, pageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -30,12 +33,12 @@ export default async function CaseStudyPage({ params }: PageProps<'/case-studies
         <Button href="/book-consultation">Plan something similar</Button>
       </PageHero>
       <Statement text={c.statement} />
-      <ThreadList id="problems" title="What had to change." accent="to change." items={c.problems} shape="apart" />
+      <ThreadList id="problems" title={c.example ? 'What usually goes wrong.' : 'What had to change.'} accent={c.example ? 'goes wrong.' : 'to change.'} items={c.problems} shape="apart" />
       <Sheet>
         <section className="section" aria-labelledby="facts">
           <div className="shell grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
             <div>
-              <h2 id="facts" className="t-h2 max-w-[12ch]">The project today</h2>
+              <h2 id="facts" className="t-h2 max-w-[12ch]">{c.example ? 'About this example' : 'The project today'}</h2>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg-2">{c.today}</p>
             </div>
             <dl className="self-center rounded-[2.5rem] bg-bg-2 p-7 md:p-10">
@@ -70,10 +73,15 @@ export default async function CaseStudyPage({ params }: PageProps<'/case-studies
             </table>
           </div>
         </section>
+        {c.plan && <PlainTable {...c.plan} fit />}
       </Sheet>
       <ThreadList id="choices" title={c.choicesTitle} accent={c.choicesAccent} items={c.choices} shape="gears" flip />
       <Sheet>
         <Faq faqs={c.faqs.map((f) => ({ ...f }))} />
+        <nav aria-label="Services used" className="shell pb-[clamp(4rem,7vw,7rem)]">
+          <h2 className="t-h3">Services behind this work</h2>
+          <FocusLinks items={c.services.map(getFocus).filter((x): x is Focus => Boolean(x)).slice(0, 6)} />
+        </nav>
       </Sheet>
       <CtaBand title={c.cta} lead="Tell us how it works today. You will see a first plan in seconds, then talk it through with our team." />
     </>

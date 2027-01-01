@@ -11,6 +11,7 @@ import { GUIDES, guidesFor } from '@/data/guides';
 import { getProduct, productPath } from '@/data/products';
 import { getService } from '@/data/services';
 import { graph, serviceSchema } from '@/lib/seo';
+import CaseStrip from './CaseStrip';
 import CtaBand from './CtaBand';
 import Faq from './Faq';
 import PageHero from './PageHero';
@@ -92,6 +93,7 @@ export default function FocusPage({ f }: { f: Focus }) {
             </section>
           </>
         )}
+        <CaseStrip page={f.slug} />
         <Faq faqs={f.faqs} />
         <div className="-mt-16"><GuideStrip guides={guides} title="Guides and prices" /></div>
         <nav aria-label="Related services" className="shell pb-[clamp(4rem,7vw,7rem)]">

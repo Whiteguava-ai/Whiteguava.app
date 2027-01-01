@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CtaBand from '@/components/sections/CtaBand';
+import CaseStrip from '@/components/sections/CaseStrip';
 import Faq from '@/components/sections/Faq';
 import { FocusLinks } from '@/components/sections/FocusPage';
 import PageHero from '@/components/sections/PageHero';
@@ -76,6 +77,7 @@ export default function MicrosoftPage() {
         ]} />
         <GuideStrip guides={READ} title="Read before you renew" />
         <ToolStrip tools={USE} title="Check it yourself." accent="yourself." lead="Free, with no sign-up." />
+        <CaseStrip page="microsoft" title="How a project runs" />
         <Faq faqs={FAQS} />
       </Sheet>
       <CtaBand title="Let's look at your Microsoft setup." lead="Tell us how many people you have and what you use today. You will see a first plan in seconds, then talk it through with our team." />

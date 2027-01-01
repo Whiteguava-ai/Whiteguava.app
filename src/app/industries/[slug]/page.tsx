@@ -8,6 +8,7 @@ import ThreadList from '@/components/thread/ThreadList';
 import { INDUSTRY_LOOK } from '@/components/thread/cue';
 import PageHero from '@/components/sections/PageHero';
 import CtaBand from '@/components/sections/CtaBand';
+import CaseStrip from '@/components/sections/CaseStrip';
 import Faq from '@/components/sections/Faq';
 import Reveal from '@/components/motion/Reveal';
 import SectionHead from '@/components/ui/SectionHead';
@@ -73,6 +74,7 @@ export default async function IndustryPage({ params }: PageProps<'/industries/[s
         </div>
       </section>
 
+      <CaseStrip page={`industries/${ind.slug}`} />
       <Faq faqs={ind.faqs} />
       </Sheet>
       <CtaBand title={`Let's plan your ${ind.slug === 'bfsi' ? 'BFSI' : ind.slug === 'retail' ? 'retail' : ind.name.toLowerCase()} roadmap.`} />
